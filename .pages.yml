@@ -1,0 +1,167 @@
+# Pages CMS config — the editing form at https://app.pagescms.org
+# Every save commits to GitHub; Cloudflare Pages rebuilds the site in about a minute.
+
+media:
+  input: images
+  output: images
+
+content:
+  - name: players
+    label: Players
+    type: collection
+    path: players
+    filename: "{address}.json"
+    view:
+      fields: [address, player.position, player.gradYear, published]
+      primary: address
+      sort: [address]
+    fields:
+      - { name: address, label: "Web address — profils.s-45.ca/… (e.g. jordan-reyes)", type: string }
+      - { name: published, label: "Published (untick to hide the profile)", type: boolean, default: true }
+      - { name: accentColor, label: "Accent colour (optional — blank uses S-45 gold)", type: string }
+      - { name: shareImage, label: "Link preview picture (JPEG 1200×630, optional — else the hero photo)", type: image }
+      - { name: seasonLabel, label: "Current season (e.g. 2026-27)", type: string }
+
+      - name: player
+        label: Player
+        type: object
+        fields:
+          - { name: firstName, label: First name, type: string }
+          - { name: lastName, label: Last name, type: string }
+          - { name: number, label: Jersey number, type: string }
+          - { name: position, label: Position, type: string }
+          - { name: nickname, label: Nickname, type: string }
+          - { name: team, label: Current team, type: string }
+          - { name: teamLogo, label: Team logo (small square), type: image }
+          - { name: league, label: "League / level", type: string }
+          - { name: gradYear, label: Graduation year, type: string }
+          - { name: birthYear, label: Birth year, type: string }
+          - { name: hometown, label: "Hometown (city, province/state only)", type: string }
+          - { name: headshot, label: "Hero photo (tall portrait, at least 1200px high)", type: image }
+          - { name: commitment, label: "Commitment badge (leave blank to hide)", type: string }
+
+      - name: measurables
+        label: Measurables bar
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Label (Height, Weight, Shoots…)", type: string }
+          - { name: value, label: Value, type: string }
+
+      - name: interview
+        label: Interview video
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: youtube, label: YouTube link, type: string }
+          - { name: length, label: "Length (e.g. 9:09)", type: string }
+
+      - name: highlights
+        label: Highlight clips (first one is featured)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: youtube, label: "YouTube link (unlisted is fine)", type: string }
+          - { name: length, label: Length, type: string }
+
+      - name: stats
+        label: Stats table
+        type: object
+        fields:
+          - { name: columns, label: "Column headings (Season, Team, GP…)", type: string, list: true }
+          - name: rows
+            label: "Rows (one per season, newest first)"
+            type: object
+            list: true
+            fields:
+              - { name: cells, label: "Cells, in the same order as the headings", type: string, list: true }
+
+      - name: schedule
+        label: Schedule
+        type: object
+        fields:
+          - { name: fullScheduleUrl, label: "Link to full team schedule (optional)", type: string }
+          - name: games
+            label: "Games (past games hide automatically)"
+            type: object
+            list: true
+            fields:
+              - { name: date, label: Date, type: date }
+              - { name: time, label: "Time (e.g. 7:00 PM)", type: string }
+              - { name: opponent, label: Opponent, type: string }
+              - { name: home, label: Home game, type: boolean }
+              - { name: venue, label: Rink, type: string }
+              - { name: address, label: Address, type: string }
+
+      - name: gallery
+        label: Photo gallery
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Photo, type: image }
+          - { name: caption, label: Caption, type: string }
+
+      - { name: bio, label: "Biography (blank line between paragraphs)", type: text }
+
+      - name: academics
+        label: Academics
+        type: object
+        fields:
+          - { name: school, label: School, type: string }
+          - { name: gpa, label: GPA / average, type: string }
+          - { name: gradYear, label: Graduation year, type: string }
+          - { name: notes, label: Notes, type: text }
+          - { name: transcriptUrl, label: "Transcript link (optional, e.g. a shared Google Drive PDF)", type: string }
+
+      - { name: awards, label: Awards, type: string, list: true }
+
+      - name: faqs
+        label: FAQs
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string }
+          - { name: a, label: Answer, type: text }
+
+      - name: coaches
+        label: Coaches & references
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: "Role / team", type: string }
+          - { name: years, label: Years, type: string }
+          - { name: bio, label: Short bio, type: text }
+          - { name: email, label: "Email (only with the coach's permission)", type: string }
+          - { name: phone, label: "Phone (only with the coach's permission)", type: string }
+
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: headline, label: Headline, type: string }
+          - { name: message, label: Message, type: text }
+          - { name: email, label: "Parent / family email", type: string }
+          - { name: formEndpoint, label: "Form service URL (e.g. Formspree) — blank uses email", type: string }
+          - name: socials
+            label: Social links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: url, label: URL, type: string }
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: content/site.json
+    fields:
+      - { name: baseUrl, label: "Site address", type: string }
+      - { name: siteName, label: "Organization name", type: string }
+      - { name: homeUrl, label: "Main website", type: string }
+      - { name: logo, label: "Crest / logo (square PNG)", type: image }
+      - { name: accentColor, label: "Default accent colour", type: string }
+      - { name: showRoster, label: "Show the list of all players at profils.s-45.ca", type: boolean }
+      - { name: rosterTitle, label: "Player list title", type: string }
+      - { name: rosterIntro, label: "Player list intro", type: text }
