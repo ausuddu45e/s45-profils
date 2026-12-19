@@ -1,0 +1,10 @@
+{
+  "baseUrl": "https://profils.s-45.ca",
+  "siteName": "Au sud du 45e",
+  "homeUrl": "https://www.s-45.ca",
+  "logo": "",
+  "accentColor": "#C9993A",
+  "showRoster": true,
+  "rosterTitle": "Player profiles",
+  "rosterIntro": "Recruiting profiles of hockey players presented by Au sud du 45e. Click a player to see highlights, stats, schedule and contact information."
+}

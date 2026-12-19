@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+<defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3b3320"/><stop offset=".55" stop-color="#13263a"/><stop offset="1" stop-color="#0D1B2A"/></radialGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4058"/><stop offset="1" stop-color="#1a2e44"/></linearGradient></defs>
+<rect width="900" height="1100" fill="url(#g)"/>
+<circle cx="450" cy="400" r="150" fill="url(#s)"/>
+<path d="M170 1100 C190 760 300 640 450 640 C600 640 710 760 730 1100 Z" fill="url(#s)"/>
+<text x="450" y="1040" fill="#6b7d90" font-family="Arial" font-size="26" text-anchor="middle" letter-spacing="4">REPLACE WITH PLAYER PHOTO</text>
+</svg>

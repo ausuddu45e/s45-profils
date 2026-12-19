@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruiting profile · Au sud du 45e</title>
+<meta name="claude:search" content="A recruiting profile website template for a youth hockey player in navy and gold, with a full-bleed hero photo, measurables bar, highlight videos, stats table, game schedule, photo gallery, biography, FAQs, coach references and a contact form. All content loads from one JSON file so the page can be copied for other athletes. Similar to an athlete recruiting page or sports player portfolio.">
+<!-- SHARE:START  (filled in automatically by build.js from the player's file — do not edit by hand) -->
+<meta name="description" content="Hockey recruiting profile: highlights, stats, schedule and contact.">
+<meta property="og:title" content="Recruiting profile · Au sud du 45e">
+<meta property="og:description" content="Hockey recruiting profile: highlights, stats, schedule and contact.">
+<!-- SHARE:END -->
+<meta name="theme-color" content="#0D1B2A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1B2A;--card:#132538;--line:#253C53;--slate:#4A5E72;--ink:#F4F4F0;--mute:#9DAAB8;--accent:#C9993A;--on-accent:#0D1B2A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:.02em;margin:0}
+a{color:var(--accent)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section.blk{padding:56px 0 8px}
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.hd h2{font-size:clamp(30px,5vw,44px);text-transform:uppercase}
+.hd::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--accent),var(--slate) 40%,transparent)}
+.hd small{order:3;color:var(--mute);font-size:14px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.loading{min-height:100vh;display:grid;place-items:center;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="loading">Loading profile…</div></div>
+<!-- PLAYER:DATA -->
+
+<style>
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(100svh,980px);display:flex;align-items:flex-end;isolation:isolate}
+.hero .ph{position:absolute;inset:0;z-index:-2;background:#000}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 30%,rgba(13,27,42,.55) 60%,var(--bg) 96%)}
+.top{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--accent);background:rgba(13,27,42,.75);font-weight:600;font-size:14px;backdrop-filter:blur(6px)}
+.badge svg{color:var(--accent)}
+.share{min-height:44px;padding:0 16px;border-radius:12px;background:rgba(13,27,42,.75);color:var(--ink);border:1px solid rgba(255,255,255,.25);font:600 14px Inter,sans-serif;cursor:pointer}
+.hi{width:100%;padding-bottom:28px}
+.hero{padding-top:min(46svh,440px)}
+.hi h1{font-size:clamp(64px,13vw,170px);text-transform:uppercase;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 8px;font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.03em;font-size:clamp(24px,3.6vw,34px);text-transform:uppercase}
+.meta .num{color:var(--accent)}
+.meta .nick{font-size:.8em;color:var(--mute)}
+.team{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:#C9D2DC;font-weight:600;font-size:15px}
+.team img{width:24px;height:24px;border-radius:6px}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:22px 0 14px}
+.meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));background:rgba(19,37,56,.88);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.meas div{padding:14px 10px;text-align:center;border-left:1px solid var(--line)}
+.meas div:first-child{border-left:0}
+.meas b{display:block;font:400 26px "Bebas Neue",sans-serif}
+.meas span{color:var(--mute);font-size:13px}
+/* ---------- sticky nav ---------- */
+nav.sn{position:sticky;top:0;z-index:20;background:rgba(13,27,42,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.sn .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+nav.sn a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+nav.sn a.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+</style>
+
+<style>
+/* ---------- video ---------- */
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000 center/cover;border:1px solid var(--line)}
+.vid button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 60%);color:#fff;cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:16px;text-align:left;font:600 16px Inter,sans-serif}
+.vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:rgba(0,0,0,.35)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid.empty{display:grid;place-items:center;color:var(--mute);background:repeating-linear-gradient(135deg,#10202f 0 14px,#132538 14px 28px);font-size:14px;text-align:center;padding:12px}
+.clips{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 4px}
+.clips>*{flex:0 0 min(280px,75%);scroll-snap-align:start}
+.clips .vid{font-size:13px}
+.lbl{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:14px;color:#C9D2DC}
+.lbl span:last-child{color:var(--mute)}
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{color:var(--mute);font-weight:600;font-size:13px}
+tbody tr:first-child td{color:var(--accent);font-weight:600}
+/* ---------- schedule ---------- */
+.next{padding:22px;display:grid;gap:6px;border-color:var(--accent)}
+.next .k{color:var(--accent);font-weight:600;font-size:14px}
+.next h3{font-size:clamp(26px,4vw,36px)}
+.games{display:grid;gap:8px;margin-top:12px}
+.g{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:14px 16px;align-items:center}
+.g .d{font:400 20px/1 "Bebas Neue",sans-serif;text-transform:uppercase;text-align:center}
+.g .d small{display:block;color:var(--mute);font:500 13px Inter,sans-serif;margin-top:4px}
+.g p{margin:0;color:var(--mute);font-size:14px}
+.g b{font-weight:600}
+</style>
+
+<style>
+/* ---------- gallery ---------- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,45%),1fr));gap:10px}
+.gal button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;place-items:center;padding:20px}
+.lb.open{display:grid}
+.lb figure{margin:0;max-width:min(1100px,100%)}
+.lb img{max-height:80vh;margin:auto;border-radius:12px}
+.lb figcaption{text-align:center;color:#DDE3EA;margin-top:10px}
+.lb .x{position:absolute;top:14px;right:14px}
+.lb .pv,.lb .nx{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .pv{left:10px}.lb .nx{right:10px}
+.lb .btn{background:rgba(0,0,0,.6)}
+/* ---------- bio / academics ---------- */
+.bio{max-width:72ch;font-size:17px;color:#DDE3EA}
+.bio.clamp{max-height:15em;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.ac{padding:22px}
+.ac dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0}
+.ac dt{color:var(--mute)}
+.ac dd{margin:0;font-weight:600}
+.ac ul{margin:0;padding-left:20px}
+.ac li{margin:6px 0}
+.ac h3{font-size:24px;margin-bottom:12px;text-transform:uppercase}
+/* ---------- faq ---------- */
+details.q{border-bottom:1px solid var(--line)}
+details.q summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:12px}
+details.q summary::after{content:"+";color:var(--accent);font-size:24px;line-height:1}
+details.q[open] summary::after{content:"–"}
+details.q p{margin:0 0 18px;color:#C9D2DC;max-width:72ch}
+/* ---------- coaches ---------- */
+.coaches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
+.co{padding:20px}
+.co h3{font-size:26px}
+.co .r{color:var(--accent);font-weight:600;font-size:15px}
+.co .y{color:var(--mute);font-size:14px}
+.co p{color:#C9D2DC;margin:10px 0 0}
+.co .ct{margin-top:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px}
+/* ---------- contact ---------- */
+.contact{padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:28px;background:linear-gradient(135deg,var(--card),#1B3450)}
+.contact h2{font-size:clamp(44px,8vw,84px);text-transform:uppercase}
+form{display:grid;gap:10px}
+label{font-size:14px;color:var(--mute)}
+input,textarea,select{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0A1622;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.note{font-size:14px;color:var(--mute)}
+footer{padding:48px 20px 64px;color:var(--mute);font-size:14px;text-align:center;display:grid;gap:14px;justify-items:center;border-top:1px solid var(--line);margin-top:56px}
+footer .brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-size:15px}
+footer .brand img{width:56px;height:56px;object-fit:contain}
+footer .brand b{color:var(--accent);font-weight:600}
+footer small a{color:var(--mute)}
+</style>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const CFG = window.SITE || {};                 // filled in by build.js: { base: "../", siteName, homeUrl, logo }
+const asset = p => !p ? "" : /^(https?:|data:|\/)/.test(p) ? p : (CFG.base || "") + p;  // photo paths work from any page depth
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const has = v => Array.isArray(v) ? v.length > 0 : v && (typeof v !== "object" || Object.values(v).some(x => x !== "" && x != null));
+
+// Accepts a full YouTube link (watch, youtu.be, shorts, embed) or just the 11-char id
+const ytId = u => { if (!u) return ""; const m = String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ""); };
+const video = (v, big) => {
+  const id = ytId(v.youtube);
+  if (!id) return `<div class="vid empty">${esc(v.title || "Video")}<br>Paste a YouTube link in the editor</div>`;
+  return `<div class="vid" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><button data-yt="${id}" aria-label="Play ${esc(v.title)}"><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>${big ? `<span>${esc(v.title)}</span><span>${esc(v.length)}</span>` : ""}</button></div>`;
+};
+const parseDate = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, m - 1, d); };
+const today = () => { const t = new Date(); t.setHours(0,0,0,0); return t; };
+const fmt = (d, o) => d.toLocaleDateString("en-US", o);
+
+function render(D) {
+  const P = D.player || {}, S = { ...(D.site || {}), accentColor: D.accentColor || (D.site || {}).accentColor || CFG.accentColor, seasonLabel: D.seasonLabel || (D.site || {}).seasonLabel };
+  const r = document.documentElement.style;
+  if (S.accentColor) r.setProperty("--accent", S.accentColor);
+  if (S.backgroundColor) r.setProperty("--bg", S.backgroundColor);
+  const full = `${P.firstName || ""} ${P.lastName || ""}`.trim();
+  document.title = `${full} · #${P.number} ${P.position} · Recruiting Profile`;
+
+  const sec = [];      // [id, nav label, html]
+  const head = (t, s) => `<div class="hd"><h2>${esc(t)}</h2>${s ? `<small>${esc(s)}</small>` : ""}</div>`;
+
+  if (D.interview && ytId(D.interview.youtube))
+    sec.push(["interview", "Interview", head(D.interview.title || "Interview", D.interview.length) + video({ ...D.interview, title: D.interview.title }, true)]);
+
+  if (has(D.highlights)) {
+    const [first, ...rest] = D.highlights;
+    sec.push(["highlights", "Highlights", head("Game highlights", `${D.highlights.length} clips`) + video(first, true) +
+      (rest.length ? `<div class="clips">${rest.map(v => `<div>${video(v)}<div class="lbl"><span>${esc(v.title)}</span><span>${esc(v.length)}</span></div></div>`).join("")}</div>` : "")]);
+  }
+
+  if (D.stats && has(D.stats.rows))
+    sec.push(["stats", "Stats", head("Stats", S.seasonLabel) + `<div class="card scroll"><table><thead><tr>${D.stats.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${D.stats.rows.map(row => `<tr>${(row.cells || row).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`]);
+
+  if (D.schedule && has(D.schedule.games)) {
+    const up = D.schedule.games.map(g => ({ ...g, d: parseDate(g.date) })).filter(g => g.d >= today()).sort((a, b) => a.d - b.d);
+    let h = head("Game schedule", up.length ? `${up.length} upcoming` : "");
+    if (up.length) {
+      const n = up[0], vs = n.home ? "vs" : "@";
+      h += `<div class="card next"><span class="k">Next game · ${esc(fmt(n.d, { weekday: "short", month: "short", day: "numeric" }))} · ${esc(n.time)}</span><h3>${esc(P.team)} ${vs} ${esc(n.opponent)}</h3><span>${esc(n.venue)}</span><span class="note">${esc(n.address)}</span></div>`;
+      if (up.length > 1) h += `<div class="games">${up.slice(1).map(g => `<div class="card g"><div class="d">${esc(fmt(g.d, { month: "short", day: "numeric" }))}<small>${esc(g.time)}</small></div><div><b>${g.home ? "vs" : "@"} ${esc(g.opponent)}</b><p>${esc(g.venue)}</p></div></div>`).join("")}</div>`;
+    } else h += `<p class="note">No upcoming games posted yet.</p>`;
+    if (D.schedule.fullScheduleUrl) h += `<p><a href="${esc(D.schedule.fullScheduleUrl)}" target="_blank" rel="noopener">Full team schedule →</a></p>`;
+    sec.push(["schedule", "Schedule", h]);
+  }
+
+  if (has(D.gallery))
+    sec.push(["gallery", "Gallery", head("Gallery", `${D.gallery.length} photos`) + `<div class="gal">${D.gallery.map((g, i) => `<button data-i="${i}" aria-label="Open photo: ${esc(g.caption)}"><img src="${esc(asset(g.src))}" alt="${esc(g.caption)}" loading="lazy"></button>`).join("")}</div>`]);
+
+  if (D.bio) {
+    const paras = D.bio.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join("");
+    const long = D.bio.length > 900;
+    sec.push(["bio", "Biography", head("Biography") + `<div class="bio${long ? " clamp" : ""}" id="bioT">${paras}</div>` + (long ? `<button class="btn" id="bioB" style="margin-top:12px">Read the full biography</button>` : "")]);
+  }
+
+  const A = D.academics;
+  if (has(A) || has(D.awards)) {
+    const rows = [["School", A?.school], ["Grad year", A?.gradYear], ["GPA", A?.gpa], ["Notes", A?.notes]].filter(x => x[1]);
+    sec.push(["academics", "Academics", head("Academics & awards") + `<div class="two">` +
+      (rows.length ? `<div class="card ac"><h3>Academics</h3><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${A?.transcriptUrl ? `<p><a href="${esc(A.transcriptUrl)}" target="_blank" rel="noopener">View transcript →</a></p>` : ""}</div>` : "") +
+      (has(D.awards) ? `<div class="card ac"><h3>Awards</h3><ul>${D.awards.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : "") + `</div>`]);
+  }
+
+  if (has(D.faqs))
+    sec.push(["faqs", "FAQs", head("FAQs", `${D.faqs.length} answers`) + D.faqs.map((f, i) => `<details class="q"${i ? "" : " open"}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")]);
+
+  if (has(D.coaches))
+    sec.push(["coaches", "Coaches", head("Coaches & references", `${D.coaches.length} listed`) + `<div class="coaches">${D.coaches.map(c => `<div class="card co"><h3>${esc(c.name)}</h3><div class="r">${esc(c.role)}</div><div class="y">${esc(c.years)}</div>${c.bio ? `<p>${esc(c.bio)}</p>` : ""}${c.email || c.phone ? `<div class="ct">${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}${c.phone ? `<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : ""}</div>` : ""}</div>`).join("")}</div>`]);
+
+  const C = D.contact || {};
+  const soc = (C.socials || []).filter(s => s.url);
+  sec.push(["contact", "Contact", `<div class="card contact"><div><h2>${esc(C.headline || "Get in touch")}</h2><p style="color:#C9D2DC">${esc(C.message)}</p>${C.email ? `<p class="note">Or email <a href="mailto:${esc(C.email)}">${esc(C.email)}</a></p>` : ""}${soc.length ? `<div class="socials">${soc.map(s => `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}</div>` : ""}</div>
+    <form id="cf"><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"><label for="f-org">School / team</label><input id="f-org" name="organization"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea><button class="btn pri" type="submit">Send message</button><p class="note" id="cfS" role="status"></p></form></div>`]);
+
+  const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>`;
+  $("#app").innerHTML = `
+  <header class="hero">
+    <div class="ph"><img src="${esc(asset(P.headshot))}" alt="${esc(full)}"></div>
+    <div class="top">${P.commitment ? `<span class="badge">${check}${esc(P.commitment)}</span>` : "<span></span>"}<button class="share" id="share">Share</button></div>
+    <div class="wrap hi">
+      <h1>${esc(P.firstName)}<br>${esc(P.lastName)}</h1>
+      <div class="meta">${P.number ? `<span class="num">#${esc(P.number)}</span>` : ""}<span>${esc(P.position)}</span>${P.nickname ? `<span class="nick">“${esc(P.nickname)}”</span>` : ""}${P.gradYear ? `<span class="nick">Class of ${esc(P.gradYear)}</span>` : ""}</div>
+      <div class="team">${P.teamLogo ? `<img src="${esc(asset(P.teamLogo))}" alt="">` : ""}<span>${esc(P.team)}</span>${P.league ? `<span>|</span><span>${esc(P.league)}</span>` : ""}${P.hometown ? `<span>|</span><span>${esc(P.hometown)}</span>` : ""}</div>
+      <div class="cta"><a class="btn pri" href="#${sec.find(s => s[0] === "highlights") ? "highlights" : "bio"}">▶ Watch highlights</a><a class="btn" href="#contact">Contact</a></div>
+      ${has(D.measurables) ? `<div class="meas">${D.measurables.map(m => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>` : ""}
+    </div>
+  </header>
+  <nav class="sn" aria-label="Sections"><div class="wrap">${sec.map(([id, l]) => `<a href="#${id}" data-s="${id}">${l}</a>`).join("")}</div></nav>
+  <main class="wrap">${sec.map(([id, , h]) => `<section class="blk" id="${id}">${h}</section>`).join("")}</main>
+  <footer><a class="brand" href="${esc(CFG.homeUrl || "https://www.s-45.ca")}" target="_blank" rel="noopener">${CFG.logo ? `<img src="${esc(asset(CFG.logo))}" alt="">` : ""}<span>Profile presented by <b>${esc(CFG.siteName || "Au sud du 45e")}</b></span></a><small>© ${new Date().getFullYear()} ${esc(full)}${CFG.rosterLink !== false ? ` · <a href="${esc(CFG.base || "./")}">All player profiles</a>` : ""}</small></footer>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="btn x" data-a="x" aria-label="Close">✕</button><button class="btn pv" data-a="p" aria-label="Previous photo">‹</button><figure><img id="lbI" alt=""><figcaption id="lbC"></figcaption></figure><button class="btn nx" data-a="n" aria-label="Next photo">›</button></div>`;
+
+  wire(D, C);
+}
+
+function wire(D, C) {
+  // click-to-load YouTube (keeps the page fast; no YouTube tracking until play)
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-yt]");
+    if (b) b.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>`;
+  });
+
+  // share
+  $("#share").onclick = async () => {
+    const url = location.href.split("#")[0];
+    try { if (navigator.share) return await navigator.share({ title: document.title, url }); } catch (e) { return; }
+    try { await navigator.clipboard.writeText(url); $("#share").textContent = "Link copied"; } catch (e) { $("#share").textContent = url; }
+  };
+
+  // bio
+  const bb = $("#bioB");
+  if (bb) bb.onclick = () => { $("#bioT").classList.toggle("clamp"); bb.textContent = $("#bioT").classList.contains("clamp") ? "Read the full biography" : "Show less"; };
+
+  // gallery lightbox
+  let gi = 0; const lb = $("#lb");
+  const show = i => { gi = (i + D.gallery.length) % D.gallery.length; $("#lbI").src = asset(D.gallery[gi].src); $("#lbI").alt = D.gallery[gi].caption || ""; $("#lbC").textContent = D.gallery[gi].caption || ""; };
+  document.querySelectorAll(".gal button").forEach(b => b.onclick = () => { show(+b.dataset.i); lb.classList.add("open"); lb.querySelector(".x").focus(); });
+  lb.onclick = e => { const a = e.target.closest("[data-a]")?.dataset.a; if (a === "x" || e.target === lb) lb.classList.remove("open"); if (a === "p") show(gi - 1); if (a === "n") show(gi + 1); };
+  addEventListener("keydown", e => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") lb.classList.remove("open"); if (e.key === "ArrowLeft") show(gi - 1); if (e.key === "ArrowRight") show(gi + 1); });
+
+  // highlight current section in nav
+  const links = [...document.querySelectorAll("nav.sn a")];
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => { const on = a.dataset.s === en.target.id; a.classList.toggle("on", on); if (on) { const bar = a.parentElement; bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: "smooth" }); } }); }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("section.blk").forEach(s => io.observe(s));
+
+  // contact form: posts to a form service (e.g. Formspree) if formEndpoint is set, else opens the visitor's email app
+  $("#cf").onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target, st = $("#cfS"), data = Object.fromEntries(new FormData(f));
+    if (C.formEndpoint) {
+      st.textContent = "Sending…";
+      try {
+        const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+        if (!r.ok) throw 0;
+        st.textContent = "Thanks — your message was sent."; f.reset();
+      } catch (err) { st.textContent = `Couldn't send. Please email ${C.email || "us"} directly.`; }
+    } else {
+      const body = `${data.message}\n\n— ${data.name}${data.organization ? ", " + data.organization : ""}\n${data.email}`;
+      location.href = `mailto:${C.email}?subject=${encodeURIComponent("Recruiting inquiry from " + data.name)}&body=${encodeURIComponent(body)}`;
+      st.textContent = `Your email app should open. If not, write to ${C.email}.`;
+    }
+  };
+}
+
+const inline = document.getElementById("player-data");
+(inline ? Promise.resolve().then(() => JSON.parse(inline.textContent))
+        : fetch(`players/${encodeURIComponent(new URLSearchParams(location.search).get("p") || "jordan-reyes")}.json`, { cache: "no-cache" }).then(r => r.json()))
+  .then(render)
+  .catch(err => { $("#app").innerHTML = `<div class="loading">Couldn't load this player's profile. Check their entry for a typo.</div>`; console.error(err); });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

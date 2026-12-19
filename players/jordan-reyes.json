@@ -1,0 +1,237 @@
+{
+  "address": "jordan-reyes",
+  "published": true,
+  "accentColor": "",
+  "shareImage": "",
+  "seasonLabel": "2026-27",
+  "player": {
+    "firstName": "Jordan",
+    "lastName": "Reyes",
+    "number": "31",
+    "position": "Goalie",
+    "nickname": "JR",
+    "team": "Northside Hockey Academy",
+    "teamLogo": "",
+    "league": "CSSHL · U17 Prep",
+    "gradYear": "2028",
+    "birthYear": "2010",
+    "hometown": "Calgary, AB",
+    "headshot": "images/hero.svg",
+    "commitment": "Committed to Northside Hockey Academy"
+  },
+  "measurables": [
+    {
+      "label": "Height",
+      "value": "6'1\""
+    },
+    {
+      "label": "Weight",
+      "value": "165 lb"
+    },
+    {
+      "label": "Catches",
+      "value": "Left"
+    },
+    {
+      "label": "Born",
+      "value": "2010"
+    }
+  ],
+  "interview": {
+    "title": "The Interview",
+    "youtube": "",
+    "length": "9:09"
+  },
+  "highlights": [
+    {
+      "title": "Season highlights",
+      "youtube": "",
+      "length": "2:48"
+    },
+    {
+      "title": "Breakaway saves",
+      "youtube": "",
+      "length": "1:14"
+    },
+    {
+      "title": "Puck handling",
+      "youtube": "",
+      "length": "1:36"
+    },
+    {
+      "title": "Full game vs. Westwood",
+      "youtube": "",
+      "length": "58:12"
+    }
+  ],
+  "stats": {
+    "columns": [
+      "Season",
+      "Team",
+      "GP",
+      "W",
+      "L",
+      "GAA",
+      "SV%",
+      "SO"
+    ],
+    "rows": [
+      {
+        "cells": [
+          "2026-27",
+          "Northside U17 Prep",
+          "14",
+          "9",
+          "4",
+          "2.31",
+          ".918",
+          "2"
+        ]
+      },
+      {
+        "cells": [
+          "2025-26",
+          "Calgary Rockies U15 AAA",
+          "28",
+          "17",
+          "8",
+          "2.45",
+          ".910",
+          "3"
+        ]
+      },
+      {
+        "cells": [
+          "2024-25",
+          "Calgary Rockies U15 AAA",
+          "24",
+          "13",
+          "9",
+          "2.80",
+          ".899",
+          "1"
+        ]
+      }
+    ]
+  },
+  "schedule": {
+    "fullScheduleUrl": "",
+    "games": [
+      {
+        "date": "2027-01-09",
+        "time": "11:15 AM",
+        "opponent": "Westwood Academy",
+        "home": true,
+        "venue": "Kent Valley Ice Centre",
+        "address": "6015 S 240th St, Kent WA"
+      },
+      {
+        "date": "2027-01-16",
+        "time": "7:00 PM",
+        "opponent": "Pacific Coast Prep",
+        "home": false,
+        "venue": "Burnaby 8 Rinks",
+        "address": "6501 Sprott St, Burnaby BC"
+      },
+      {
+        "date": "2027-01-23",
+        "time": "4:30 PM",
+        "opponent": "Rocky Mountain HA",
+        "home": true,
+        "venue": "Seton Arena",
+        "address": "Calgary AB"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "src": "images/gallery-1.svg",
+      "caption": "Pre-game warmup"
+    },
+    {
+      "src": "images/gallery-2.svg",
+      "caption": "Team photo 2026-27"
+    },
+    {
+      "src": "images/gallery-3.svg",
+      "caption": "Provincial final"
+    },
+    {
+      "src": "images/gallery-4.svg",
+      "caption": "Summer showcase"
+    },
+    {
+      "src": "images/gallery-5.svg",
+      "caption": "Practice"
+    },
+    {
+      "src": "images/gallery-6.svg",
+      "caption": "Awards night"
+    }
+  ],
+  "bio": "Jordan Reyes is a composed, technically sound goaltender who reads the play early and stays square to the puck under pressure. He tracks shooters' body language, stick position and handedness to get set before the release, which lets him stay calm through traffic, breakaways and penalty kills.\n\nJordan takes ownership of being the last line of defence. After a goal against, he resets quickly, talks with his defence and moves on to the next shot. Teammates describe him as a calm, encouraging voice in the room.\n\nOff the ice he trains year-round on strength, mobility and recovery, and works weekly with his goaltending coach on technique and the mental side of the position. His goal is to play NCAA Division I hockey.",
+  "academics": {
+    "school": "Northside Collegiate",
+    "gpa": "3.8 / 4.0",
+    "gradYear": "2028",
+    "notes": "Honour roll 2025, 2026. Interested in kinesiology.",
+    "transcriptUrl": ""
+  },
+  "awards": [
+    "Provincial U15 AAA champion (2026)",
+    "League top-3 save percentage (2025-26)",
+    "Three-star selection ×6 (2025-26)"
+  ],
+  "faqs": [
+    {
+      "q": "What are your hockey goals?",
+      "a": "To play NCAA Division I hockey and keep developing into the best goaltender I can be."
+    },
+    {
+      "q": "What player do you model your game after?",
+      "a": "Juuse Saros, for how calm and efficient his movement is despite not being the biggest goalie."
+    },
+    {
+      "q": "What do you bring to a team?",
+      "a": "Calm communication, a positive attitude after mistakes, and a strong work ethic in practice."
+    }
+  ],
+  "coaches": [
+    {
+      "name": "Alex Martin",
+      "role": "Head Coach, Northside U17 Prep",
+      "years": "2026 - Present",
+      "bio": "Former NCAA Division I defenceman with ten years of coaching experience at the prep and junior levels.",
+      "email": "",
+      "phone": ""
+    },
+    {
+      "name": "Sam Ortiz",
+      "role": "Goaltending Coach",
+      "years": "2019 - Present",
+      "bio": "Has coached goaltenders across Calgary for over 15 years, from minor hockey to junior and college.",
+      "email": "",
+      "phone": ""
+    }
+  ],
+  "contact": {
+    "headline": "Get in touch",
+    "message": "Coaches and scouts: send a message and a parent will reply within 24 hours.",
+    "email": "family@example.com",
+    "formEndpoint": "",
+    "socials": [
+      {
+        "label": "Instagram",
+        "url": ""
+      },
+      {
+        "label": "X",
+        "url": ""
+      },
+      {
+        "label": "Elite Prospects",
+        "url": ""
+      }
+    ]
+  }
+}
