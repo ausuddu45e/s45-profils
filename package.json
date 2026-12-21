@@ -1,0 +1,8 @@
+{
+  "name": "s45-profils",
+  "private": true,
+  "description": "S-45 player profiles. build.js builds the site; sharp resizes oversized photos.",
+  "dependencies": {
+    "sharp": "0.33.5"
+  }
+}

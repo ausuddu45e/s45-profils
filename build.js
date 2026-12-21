@@ -128,7 +128,7 @@ function collectGames(D, file, problems) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-if (fs.existsSync("images")) fs.cpSync("images", path.join(OUT, "images"), { recursive: true });
+// photos are copied by optimizeImages() at the end (resized/compressed when the image tool is available)
 if (fs.existsSync("templates")) fs.cpSync("templates", OUT, { recursive: true });   // e.g. /schedule-template.xlsx
 
 const design = fs.readFileSync("player.html", "utf8");
@@ -241,3 +241,36 @@ fs.writeFileSync(path.join(OUT, "404.html"), shell(`Profile not found · ${siteN
 
 console.log(`build.js: ${players.length} player page(s) built${site.showRoster === false ? ", roster hidden" : " + roster"}.`);
 if (problems.length) { console.log("Problems:\n  " + problems.join("\n  ")); }
+
+// ---------- photos: resize & compress oversized uploads (same file names, so nothing else changes) ----------
+async function optimizeImages() {
+  const SRC = "images", DST = path.join(OUT, "images");
+  if (!fs.existsSync(SRC)) return;
+  let sharp = null;
+  try { sharp = require("sharp"); } catch (e) { console.log("photos: image tool not installed, copying photos unchanged"); }
+  const MAX = 1600;                      // longest side, in pixels
+  const LIMIT = 350 * 1024;              // files above this are recompressed even if small in pixels
+  let saved = 0, done = 0;
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  for (const f of walk(SRC)) {
+    const out = path.join(DST, path.relative(SRC, f));
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    const size = fs.statSync(f).size, ext = path.extname(f).toLowerCase();
+    if (!sharp || ![".jpg", ".jpeg", ".png", ".webp"].includes(ext)) { fs.copyFileSync(f, out); continue; }
+    try {
+      const img = sharp(f, { failOn: "none" }).rotate();          // apply the camera's orientation
+      const meta = await img.metadata();
+      const big = Math.max(meta.width || 0, meta.height || 0) > MAX;
+      if (!big && size <= LIMIT) { fs.copyFileSync(f, out); continue; }
+      let pipe = img.resize({ width: MAX, height: MAX, fit: "inside", withoutEnlargement: true });
+      pipe = ext === ".png" ? pipe.png({ compressionLevel: 9, palette: !meta.hasAlpha ? false : true, quality: 90 })
+           : ext === ".webp" ? pipe.webp({ quality: 80 })
+           : pipe.jpeg({ quality: 80, mozjpeg: true });
+      const buf = await pipe.toBuffer();
+      if (buf.length < size) { fs.writeFileSync(out, buf); saved += size - buf.length; done++; console.log(`  photo: ${path.relative(SRC, f)}  ${Math.round(size / 1024)} KB → ${Math.round(buf.length / 1024)} KB`); }
+      else fs.copyFileSync(f, out);
+    } catch (e) { console.log(`  photo: ${f} could not be processed (${e.message}), copied as is`); fs.copyFileSync(f, out); }
+  }
+  if (sharp) console.log(`photos: ${done} resized/compressed, ${Math.round(saved / 1048576 * 10) / 10} MB saved`);
+}
+optimizeImages().catch(e => { console.log("photos: " + e.message); });

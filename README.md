@@ -67,6 +67,14 @@ receive messages. No email address is shown on the profiles.
 Duplicates (same date + opponent) are merged; past games hide automatically. Lines that can't be read
 are listed in the Cloudflare build log. Profiles show the next game + 4 more, then "Show all upcoming games".
 
+## Photos are optimized automatically
+
+On every build, photos larger than 1600 px or 350 KB are resized (longest side 1600 px) and compressed,
+keeping the same file name. Phone/camera photos can be uploaded as they are. The originals stay in GitHub;
+only the copies on the website are smaller. The build log lists each photo and how much was saved.
+This uses `package.json` (the `sharp` image tool, installed by Cloudflare). If it can't be installed,
+photos are simply copied unchanged.
+
 ## Photos and link previews
 
 - JPEG, about 1600 px on the long side, under 500 KB. Hero photo: tall portrait, face in the top third.
