@@ -166,14 +166,9 @@
     "gradeType": "GPA",
     "gpa": "3.8 / 4.0",
     "gradYear": "2028",
-    "notes": "Honour roll 2025, 2026. Interested in kinesiology.",
+    "notes": "Honour roll (2025)\nHonour roll (2026)",
     "transcriptUrl": ""
   },
-  "awards": [
-    "Provincial U15 AAA champion (2026)",
-    "League top-3 save percentage (2025-26)",
-    "Three-star selection ×6 (2025-26)"
-  ],
   "faqs": [
     {
       "q": "What are your hockey goals?",
@@ -221,5 +216,6 @@
         "url": ""
       }
     ]
-  }
+  },
+  "athletics": "Provincial U15 AAA champion (2026)\nLeague top-3 save percentage (2025-26)\nThree-star selection ×6 (2025-26)"
 }
