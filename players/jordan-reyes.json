@@ -14,29 +14,17 @@
     "teamLogo": "",
     "league": "CSSHL · U17 Prep",
     "gradYear": "2028",
-    "birthYear": "2010",
     "hometown": "Calgary, AB",
     "headshot": "images/hero.svg",
-    "commitment": "Committed to Northside Hockey Academy"
+    "commitment": "Committed to Northside Hockey Academy",
+    "eliteProspects": "https://www.eliteprospects.com/player/000000/jordan-reyes"
   },
-  "measurables": [
-    {
-      "label": "Height",
-      "value": "6'1\""
-    },
-    {
-      "label": "Weight",
-      "value": "165 lb"
-    },
-    {
-      "label": "Catches",
-      "value": "Left"
-    },
-    {
-      "label": "Born",
-      "value": "2010"
-    }
-  ],
+  "measurables": {
+    "height": "6'1\"",
+    "weight": "165 lb",
+    "hand": "Left",
+    "birthYear": "2010"
+  },
   "interview": {
     "title": "The Interview",
     "youtube": "",
@@ -65,54 +53,57 @@
     }
   ],
   "stats": {
-    "columns": [
-      "Season",
-      "Team",
-      "GP",
-      "W",
-      "L",
-      "GAA",
-      "SV%",
-      "SO"
-    ],
-    "rows": [
+    "goalie": [
       {
-        "cells": [
-          "2026-27",
-          "Northside U17 Prep",
-          "14",
-          "9",
-          "4",
-          "2.31",
-          ".918",
-          "2"
-        ]
+        "season": "2026-27",
+        "type": "season",
+        "typeOther": "",
+        "team": "Northside U17 Prep",
+        "gp": 14,
+        "w": 9,
+        "l": 4,
+        "gaa": "2.31",
+        "svp": ".918",
+        "so": 2
       },
       {
-        "cells": [
-          "2025-26",
-          "Calgary Rockies U15 AAA",
-          "28",
-          "17",
-          "8",
-          "2.45",
-          ".910",
-          "3"
-        ]
+        "season": "2025-26",
+        "type": "playoffs",
+        "typeOther": "",
+        "team": "Calgary Rockies U15 AAA",
+        "gp": 6,
+        "w": 4,
+        "l": 2,
+        "gaa": "1.98",
+        "svp": ".931",
+        "so": 1
       },
       {
-        "cells": [
-          "2024-25",
-          "Calgary Rockies U15 AAA",
-          "24",
-          "13",
-          "9",
-          "2.80",
-          ".899",
-          "1"
-        ]
+        "season": "2025-26",
+        "type": "season",
+        "typeOther": "",
+        "team": "Calgary Rockies U15 AAA",
+        "gp": 28,
+        "w": 17,
+        "l": 8,
+        "gaa": "2.45",
+        "svp": ".910",
+        "so": 3
+      },
+      {
+        "season": "2025",
+        "type": "other",
+        "typeOther": "Summer showcase",
+        "team": "Team Alberta Prospects",
+        "gp": 3,
+        "w": 2,
+        "l": 1,
+        "gaa": "2.00",
+        "svp": ".925",
+        "so": 0
       }
-    ]
+    ],
+    "skater": []
   },
   "schedule": {
     "fullScheduleUrl": "",
@@ -121,7 +112,7 @@
         "date": "2027-01-09",
         "time": "11:15 AM",
         "opponent": "Westwood Academy",
-        "home": true,
+        "home": "home",
         "venue": "Kent Valley Ice Centre",
         "address": "6015 S 240th St, Kent WA"
       },
@@ -129,7 +120,7 @@
         "date": "2027-01-16",
         "time": "7:00 PM",
         "opponent": "Pacific Coast Prep",
-        "home": false,
+        "home": "away",
         "venue": "Burnaby 8 Rinks",
         "address": "6501 Sprott St, Burnaby BC"
       },
@@ -137,7 +128,7 @@
         "date": "2027-01-23",
         "time": "4:30 PM",
         "opponent": "Rocky Mountain HA",
-        "home": true,
+        "home": "home",
         "venue": "Seton Arena",
         "address": "Calgary AB"
       }
@@ -172,6 +163,7 @@
   "bio": "Jordan Reyes is a composed, technically sound goaltender who reads the play early and stays square to the puck under pressure. He tracks shooters' body language, stick position and handedness to get set before the release, which lets him stay calm through traffic, breakaways and penalty kills.\n\nJordan takes ownership of being the last line of defence. After a goal against, he resets quickly, talks with his defence and moves on to the next shot. Teammates describe him as a calm, encouraging voice in the room.\n\nOff the ice he trains year-round on strength, mobility and recovery, and works weekly with his goaltending coach on technique and the mental side of the position. His goal is to play NCAA Division I hockey.",
   "academics": {
     "school": "Northside Collegiate",
+    "gradeType": "GPA",
     "gpa": "3.8 / 4.0",
     "gradYear": "2028",
     "notes": "Honour roll 2025, 2026. Interested in kinesiology.",
@@ -226,10 +218,6 @@
       },
       {
         "label": "X",
-        "url": ""
-      },
-      {
-        "label": "Elite Prospects",
         "url": ""
       }
     ]
