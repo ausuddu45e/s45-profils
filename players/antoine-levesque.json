@@ -1,0 +1,170 @@
+{
+  "address": "antoine-levesque",
+  "published": true,
+  "accentColor": "#E03A3E",
+  "shareImage": "images/CH1_0238.jpg",
+  "seasonLabel": "2026-27",
+  "player": {
+    "firstName": "Antoine",
+    "lastName": "Lévesque",
+    "number": "25",
+    "position": "Defence",
+    "nickname": "Tony",
+    "team": "Stanstead College Spartans",
+    "teamLogo": "images/Stanstead Spartans Logo.jpg",
+    "league": "RSEQ U18 D1 Next Gen",
+    "gradYear": "2029",
+    "hometown": "Bromont, QC",
+    "eliteProspects": "https://www.eliteprospects.com/player/1139429/antoine-levesque",
+    "headshot": "images/IY1A7495.jpeg"
+  },
+  "measurables": {
+    "height": "5'10.5''",
+    "weight": "165 lbs",
+    "hand": "Left",
+    "birthYear": "2011"
+  },
+  "highlights": [
+    {
+      "title": "2026-27 Isolation Video - RSEQ Challenge vs La Magdeleine",
+      "youtube": "https://youtu.be/r33tzOVZ_q4",
+      "length": "5:19"
+    },
+    {
+      "title": "2026-27 Full Game - RSEQ Challenge vs De Mortagne",
+      "youtube": "https://youtu.be/wZiN_gkq0Sc",
+      "length": "21:33"
+    },
+    {
+      "title": "June 2026 - Matterhorn Ivy Futures ",
+      "youtube": "https://youtu.be/6C251Jrdhm4",
+      "length": "14:32"
+    },
+    {
+      "title": "2025-26 Season Highlights",
+      "youtube": "https://youtu.be/o339_NjlzSU",
+      "length": "5:42"
+    }
+  ],
+  "stats": {
+    "skater": [
+      {
+        "season": "2026-27",
+        "type": "season",
+        "team": "Stanstead College Spartans - U18 D1 next Gen",
+        "gp": 11,
+        "g": 2,
+        "a": 3,
+        "pim": 4
+      },
+      {
+        "season": "2025-26",
+        "type": "season",
+        "team": "Stanstead College Spartans - U15 D2",
+        "gp": 23,
+        "g": 9,
+        "a": 10,
+        "pim": 20
+      },
+      {
+        "season": "2025-26",
+        "type": "playoffs",
+        "team": "Stanstead College Spartans - U15 D2",
+        "gp": 5,
+        "g": 3,
+        "a": 3,
+        "pim": 14
+      },
+      {
+        "season": "2025-26",
+        "type": "provincials",
+        "team": "Stanstead College Spartans - U15 D2",
+        "gp": 6,
+        "g": 6,
+        "a": 4,
+        "pim": 2
+      },
+      {
+        "season": "2025-26",
+        "type": "season",
+        "team": "Stanstead College Spartans - U18 D2",
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pim": 0
+      }
+    ]
+  },
+  "schedule": {
+    "fullScheduleUrl": "https://scolaire.rseqhockey.com/teams/179836?tab=schedule",
+    "games": [
+      {
+        "date": "2027-01-07",
+        "time": "6:00 PM",
+        "opponent": "Collège Notre-Dame Cactus",
+        "home": "away",
+        "venue": "Université Laval PEPS B",
+        "address": "Quebec City, QC"
+      },
+      {
+        "date": "2027-01-08",
+        "time": "12:15 PM",
+        "opponent": "École secondaire de la Magdeleine",
+        "home": "away",
+        "venue": "Université Laval PEPS A",
+        "address": "Quebec City, QC"
+      },
+      {
+        "date": "2027-01-09",
+        "time": "7:15",
+        "opponent": "Collège Français",
+        "home": "away",
+        "venue": "Université Laval PEPS A",
+        "address": "Quebec City, QC"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "src": "images/IY1A7477.jpeg"
+    },
+    {
+      "src": "images/P1766247.jpg"
+    },
+    {
+      "src": "images/_MG_7763.jpeg"
+    },
+    {
+      "src": "images/DSC_4035.JPG"
+    },
+    {
+      "src": "images/IMG_6413.JPG"
+    },
+    {
+      "src": "images/CH1_0201.jpg"
+    },
+    {
+      "src": "images/CH1_0689.jpg"
+    },
+    {
+      "src": "images/CH1_0297.jpg"
+    }
+  ],
+  "academics": {
+    "school": "Stanstead College",
+    "gradeType": "Average",
+    "gpa": "87%",
+    "gradYear": "2029",
+    "notes": "2026-27 Fall Term Honor's List\n2025-26 Fall and Winter Term Head's List\n2025-26 Year Long Grade 9 Certificate of Academic Achievement with Great Distinction "
+  },
+  "awards": [
+    "Junior S Letter Winner for Outstanding Player (2025-26)",
+    "RSEQ U15 D2 Provincials Finalists (2025-26)",
+    "RSEQ U15 D2 Metro Division Champions (2025-26)",
+    "RSEQ U15 D2 LHPS Division All-Star Game (2024-25)"
+  ],
+  "contact": {
+    "headline": "Get in touch",
+    "message": "Coaches and scouts: want to now more about Antoine Lévesque? Send a message directly using the form and get a reply within 24 hours."
+  }
+}
