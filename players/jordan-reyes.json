@@ -1,8 +1,6 @@
 {
   "address": "jordan-reyes",
-  "published": true,
-  "accentColor": "",
-  "shareImage": "",
+  "published": false,
   "seasonLabel": "2026-27",
   "player": {
     "firstName": "Jordan",
@@ -11,13 +9,12 @@
     "position": "Goalie",
     "nickname": "JR",
     "team": "Northside Hockey Academy",
-    "teamLogo": "",
     "league": "CSSHL · U17 Prep",
     "gradYear": "2028",
     "hometown": "Calgary, AB",
+    "eliteProspects": "https://www.eliteprospects.com/player/000000/jordan-reyes",
     "headshot": "images/hero.svg",
-    "commitment": "Committed to Northside Hockey Academy",
-    "eliteProspects": "https://www.eliteprospects.com/player/000000/jordan-reyes"
+    "commitment": "Committed to Northside Hockey Academy"
   },
   "measurables": {
     "height": "6'1\"",
@@ -27,28 +24,23 @@
   },
   "interview": {
     "title": "The Interview",
-    "youtube": "",
     "length": "9:09"
   },
   "highlights": [
     {
       "title": "Season highlights",
-      "youtube": "",
       "length": "2:48"
     },
     {
       "title": "Breakaway saves",
-      "youtube": "",
       "length": "1:14"
     },
     {
       "title": "Puck handling",
-      "youtube": "",
       "length": "1:36"
     },
     {
       "title": "Full game vs. Westwood",
-      "youtube": "",
       "length": "58:12"
     }
   ],
@@ -57,7 +49,6 @@
       {
         "season": "2026-27",
         "type": "season",
-        "typeOther": "",
         "team": "Northside U17 Prep",
         "gp": 14,
         "w": 9,
@@ -69,7 +60,6 @@
       {
         "season": "2025-26",
         "type": "playoffs",
-        "typeOther": "",
         "team": "Calgary Rockies U15 AAA",
         "gp": 6,
         "w": 4,
@@ -81,7 +71,6 @@
       {
         "season": "2025-26",
         "type": "season",
-        "typeOther": "",
         "team": "Calgary Rockies U15 AAA",
         "gp": 28,
         "w": 17,
@@ -102,11 +91,9 @@
         "svp": ".925",
         "so": 0
       }
-    ],
-    "skater": []
+    ]
   },
   "schedule": {
-    "fullScheduleUrl": "",
     "games": [
       {
         "date": "2027-01-09",
@@ -166,9 +153,9 @@
     "gradeType": "GPA",
     "gpa": "3.8 / 4.0",
     "gradYear": "2028",
-    "notes": "Honour roll (2025)\nHonour roll (2026)",
-    "transcriptUrl": ""
+    "notes": "Honour roll (2025)\nHonour roll (2026)"
   },
+  "athletics": "Provincial U15 AAA champion (2026)\nLeague top-3 save percentage (2025-26)\nThree-star selection ×6 (2025-26)",
   "faqs": [
     {
       "q": "What are your hockey goals?",
@@ -188,34 +175,25 @@
       "name": "Alex Martin",
       "role": "Head Coach, Northside U17 Prep",
       "years": "2026 - Present",
-      "bio": "Former NCAA Division I defenceman with ten years of coaching experience at the prep and junior levels.",
-      "email": "",
-      "phone": ""
+      "bio": "Former NCAA Division I defenceman with ten years of coaching experience at the prep and junior levels."
     },
     {
       "name": "Sam Ortiz",
       "role": "Goaltending Coach",
       "years": "2019 - Present",
-      "bio": "Has coached goaltenders across Calgary for over 15 years, from minor hockey to junior and college.",
-      "email": "",
-      "phone": ""
+      "bio": "Has coached goaltenders across Calgary for over 15 years, from minor hockey to junior and college."
     }
   ],
   "contact": {
     "headline": "Get in touch",
     "message": "Coaches and scouts: send a message and a parent will reply within 24 hours.",
-    "email": "family@example.com",
-    "formEndpoint": "",
     "socials": [
       {
-        "label": "Instagram",
-        "url": ""
+        "label": "Instagram"
       },
       {
-        "label": "X",
-        "url": ""
+        "label": "X"
       }
     ]
-  },
-  "athletics": "Provincial U15 AAA champion (2026)\nLeague top-3 save percentage (2025-26)\nThree-star selection ×6 (2025-26)"
+  }
 }
