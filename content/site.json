@@ -6,5 +6,6 @@
   "accentColor": "#C9993A",
   "showRoster": true,
   "rosterTitle": "Profils de joueurs",
-  "rosterIntro": "Profils de joueurs dédiés au recrutement présentés par Au sud du 45e. Sélectionnez un joueur pour accéder à des vidéos, statistiques, horaires et information de contact."
+  "rosterIntro": "Profils de joueurs dédiés au recrutement présentés par Au sud du 45e. Sélectionnez un joueur pour accéder à des vidéos, statistiques, horaires et information de contact.",
+  "formKey": "5080397d-1901-474e-a48e-089bff0b17e6"
 }
