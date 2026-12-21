@@ -18,7 +18,28 @@ content:
     fields:
       - { name: address, label: "Web address — profils.s-45.ca/… (e.g. jordan-reyes)", type: string }
       - { name: published, label: "Published (untick to hide the profile)", type: boolean, default: true }
-      - { name: accentColor, label: "Accent colour (optional — blank uses S-45 gold)", type: string }
+      - name: accentColor
+        label: "Accent colour (blank uses the site default)"
+        type: select
+        options:
+          values:
+            - { value: "#C9993A", label: "S-45 Gold (default)" }
+            - { value: "#E03A3E", label: "Red" }
+            - { value: "#4A7BEA", label: "Royal blue" }
+            - { value: "#6CACE4", label: "Sky blue" }
+            - { value: "#3FBF6B", label: "Green" }
+            - { value: "#F47A20", label: "Orange" }
+            - { value: "#B23A4E", label: "Burgundy" }
+            - { value: "#C0C5CC", label: "Silver" }
+            - { value: "#F2C230", label: "Yellow" }
+            - { value: "other", label: "Other (enter a colour code below)" }
+      - name: customColor
+        label: "Other colour code (only used when 'Other' is selected)"
+        description: "Format: # followed by 6 letters or numbers, e.g. #C8102E. Search \"[team name] colour hex\" to find a team's code."
+        type: string
+        pattern:
+          regex: "^(#[0-9A-Fa-f]{6})?$"
+          message: "Use the format #RRGGBB, e.g. #C8102E"
       - { name: shareImage, label: "Link preview picture (JPEG 1200×630, optional — else the hero photo)", type: image }
       - { name: seasonLabel, label: "Current season (e.g. 2026-27)", type: string }
 
@@ -29,24 +50,40 @@ content:
           - { name: firstName, label: First name, type: string }
           - { name: lastName, label: Last name, type: string }
           - { name: number, label: Jersey number, type: string }
-          - { name: position, label: Position, type: string }
+          - name: position
+            label: Position
+            type: select
+            options:
+              values: [Goalie, Defence, Forward]
           - { name: nickname, label: Nickname, type: string }
           - { name: team, label: Current team, type: string }
           - { name: teamLogo, label: Team logo (small square), type: image }
           - { name: league, label: "League / level", type: string }
           - { name: gradYear, label: Graduation year, type: string }
-          - { name: birthYear, label: Birth year, type: string }
           - { name: hometown, label: "Hometown (city, province/state only)", type: string }
+          - name: eliteProspects
+            label: Elite Prospects link
+            description: "Copy the full address of the player's Elite Prospects page, e.g. https://www.eliteprospects.com/player/123456/first-last"
+            type: string
+            pattern:
+              regex: "^(https?://(www\\.)?eliteprospects\\.com/.+)?$"
+              message: "Paste the full Elite Prospects address, starting with https://www.eliteprospects.com/"
           - { name: headshot, label: "Hero photo (tall portrait, at least 1200px high)", type: image }
           - { name: commitment, label: "Commitment badge (leave blank to hide)", type: string }
 
       - name: measurables
         label: Measurables bar
         type: object
-        list: true
         fields:
-          - { name: label, label: "Label (Height, Weight, Shoots…)", type: string }
-          - { name: value, label: Value, type: string }
+          - { name: height, label: Height, type: string, description: "e.g. 6'1\"" }
+          - { name: weight, label: Weight, type: string, description: "e.g. 165 lb" }
+          - name: hand
+            label: "Shoots / Catches"
+            description: "Shown as \"Catches\" for goalies and \"Shoots\" for skaters."
+            type: select
+            options:
+              values: [Left, Right]
+          - { name: birthYear, label: Birth year, type: string, description: "e.g. 2010" }
 
       - name: interview
         label: Interview video
@@ -66,16 +103,56 @@ content:
           - { name: length, label: Length, type: string }
 
       - name: stats
-        label: Stats table
+        label: Stats
         type: object
         fields:
-          - { name: columns, label: "Column headings (Season, Team, GP…)", type: string, list: true }
-          - name: rows
-            label: "Rows (one per season, newest first)"
+          - name: goalie
+            label: "Goalie stat lines — used when Position is Goalie"
+            description: "One line per season, playoffs, provincials or event. Newest first. A season can have several lines."
             type: object
             list: true
             fields:
-              - { name: cells, label: "Cells, in the same order as the headings", type: string, list: true }
+              - { name: season, label: Season, type: string, description: "e.g. 2026-27" }
+              - name: type
+                label: Type
+                type: select
+                options:
+                  values:
+                    - { value: season, label: Season }
+                    - { value: playoffs, label: Playoffs }
+                    - { value: provincials, label: Provincials }
+                    - { value: other, label: Other }
+              - { name: typeOther, label: "Name if 'Other' (e.g. Showcase, Nationals)", type: string }
+              - { name: team, label: Team, type: string }
+              - { name: gp, label: "GP (games played)", type: number }
+              - { name: w, label: "W (wins)", type: number }
+              - { name: l, label: "L (losses)", type: number }
+              - { name: gaa, label: "GAA (goals against average)", type: string, description: "e.g. 2.31" }
+              - { name: svp, label: "SV% (save percentage)", type: string, description: "e.g. .918" }
+              - { name: so, label: "SO (shutouts)", type: number }
+          - name: skater
+            label: "Skater stat lines — used when Position is Defence or Forward"
+            description: "One line per season, playoffs, provincials or event. Newest first. PTS is calculated automatically (G + A)."
+            type: object
+            list: true
+            fields:
+              - { name: season, label: Season, type: string, description: "e.g. 2026-27" }
+              - name: type
+                label: Type
+                type: select
+                options:
+                  values:
+                    - { value: season, label: Season }
+                    - { value: playoffs, label: Playoffs }
+                    - { value: provincials, label: Provincials }
+                    - { value: other, label: Other }
+              - { name: typeOther, label: "Name if 'Other' (e.g. Showcase, Nationals)", type: string }
+              - { name: team, label: Team, type: string }
+              - { name: gp, label: "GP (games played)", type: number }
+              - { name: g, label: "G (goals)", type: number }
+              - { name: a, label: "A (assists)", type: number }
+              - { name: pim, label: "PIM (penalty minutes)", type: number }
+              - { name: plusMinus, label: "+/- (plus-minus, can be negative)", type: number }
 
       - name: schedule
         label: Schedule
@@ -90,7 +167,13 @@ content:
               - { name: date, label: Date, type: date }
               - { name: time, label: "Time (e.g. 7:00 PM)", type: string }
               - { name: opponent, label: Opponent, type: string }
-              - { name: home, label: Home game, type: boolean }
+              - name: home
+                label: Home or away
+                type: select
+                options:
+                  values:
+                    - { value: home, label: Home }
+                    - { value: away, label: Away }
               - { name: venue, label: Rink, type: string }
               - { name: address, label: Address, type: string }
 
@@ -109,7 +192,13 @@ content:
         type: object
         fields:
           - { name: school, label: School, type: string }
-          - { name: gpa, label: GPA / average, type: string }
+          - name: gradeType
+            label: Grade type
+            type: select
+            default: GPA
+            options:
+              values: [GPA, Average]
+          - { name: gpa, label: "Grade", type: string, description: "e.g. 3.8 / 4.0 for a GPA, or 88% for an average" }
           - { name: gradYear, label: Graduation year, type: string }
           - { name: notes, label: Notes, type: text }
           - { name: transcriptUrl, label: "Transcript link (optional, e.g. a shared Google Drive PDF)", type: string }
@@ -161,7 +250,29 @@ content:
       - { name: siteName, label: "Organization name", type: string }
       - { name: homeUrl, label: "Main website", type: string }
       - { name: logo, label: "Crest / logo (square PNG)", type: image }
-      - { name: accentColor, label: "Default accent colour", type: string }
+      - name: accentColor
+        label: "Default accent colour"
+        type: select
+        default: "#C9993A"
+        options:
+          values:
+            - { value: "#C9993A", label: "S-45 Gold (default)" }
+            - { value: "#E03A3E", label: "Red" }
+            - { value: "#4A7BEA", label: "Royal blue" }
+            - { value: "#6CACE4", label: "Sky blue" }
+            - { value: "#3FBF6B", label: "Green" }
+            - { value: "#F47A20", label: "Orange" }
+            - { value: "#B23A4E", label: "Burgundy" }
+            - { value: "#C0C5CC", label: "Silver" }
+            - { value: "#F2C230", label: "Yellow" }
+            - { value: "other", label: "Other (enter a colour code below)" }
+      - name: customColor
+        label: "Other colour code (only used when 'Other' is selected)"
+        description: "Format: # followed by 6 letters or numbers, e.g. #C8102E. Search \"[team name] colour hex\" to find a team's code."
+        type: string
+        pattern:
+          regex: "^(#[0-9A-Fa-f]{6})?$"
+          message: "Use the format #RRGGBB, e.g. #C8102E"
       - { name: showRoster, label: "Show the list of all players at profils.s-45.ca", type: boolean }
       - { name: rosterTitle, label: "Player list title", type: string }
       - { name: rosterIntro, label: "Player list intro", type: text }
