@@ -28,9 +28,108 @@ const HEX = /^#[0-9a-f]{6}$/i;
 const siteColor = site.accentColor === "other" ? site.customColor : site.accentColor;
 const accent = HEX.test(siteColor || "") ? siteColor : "#C9993A";
 
+
+// ---------- schedule import: pasted lines + uploaded Excel (.xlsx) / .csv ----------
+const zlib = require("zlib");
+function unzip(buf) {                       // minimal .xlsx (zip) reader, no packages needed
+  let e = buf.length - 22; while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("not a valid .xlsx file");
+  const n = buf.readUInt16LE(e + 10); let p = buf.readUInt32LE(e + 16); const files = {};
+  for (let i = 0; i < n; i++) {
+    const method = buf.readUInt16LE(p + 10), size = buf.readUInt32LE(p + 20), nl = buf.readUInt16LE(p + 28), xl = buf.readUInt16LE(p + 30), cl = buf.readUInt16LE(p + 32), off = buf.readUInt32LE(p + 42);
+    const name = buf.slice(p + 46, p + 46 + nl).toString();
+    const ds = off + 30 + buf.readUInt16LE(off + 26) + buf.readUInt16LE(off + 28), raw = buf.slice(ds, ds + size);
+    files[name] = method === 8 ? zlib.inflateRawSync(raw) : raw;
+    p += 46 + nl + xl + cl;
+  }
+  return files;
+}
+const xmlText = s => s.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&amp;/g, "&");
+function readXlsx(buf) {
+  const z = unzip(buf), get = f => (z[f] || Buffer.alloc(0)).toString("utf8");
+  const shared = [...get("xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => xmlText(m[1]));
+  // first sheet in workbook order
+  const wb = get("xl/workbook.xml"), rels = get("xl/_rels/workbook.xml.rels");
+  const rid = (wb.match(/<sheet [^>]*r:id="([^"]+)"/) || [])[1];
+  let target = rid && (rels.match(new RegExp(`Id="${rid}"[^>]*Target="([^"]+)"`)) || rels.match(new RegExp(`Target="([^"]+)"[^>]*Id="${rid}"`)) || [])[1];
+  const sheet = get(target ? "xl/" + target.replace(/^\/?xl\//, "") : "xl/worksheets/sheet1.xml");
+  const col = r => r.replace(/\d+/g, "").split("").reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0) - 1;
+  return [...sheet.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)].map(row => {
+    const out = [];
+    for (const c of row[1].matchAll(/<c ([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const a = c[1], inner = c[2] || "", ref = (a.match(/r="([A-Z]+)\d+"/) || [])[1], t = (a.match(/t="(\w+)"/) || [])[1];
+      const v = (inner.match(/<v>([\s\S]*?)<\/v>/) || [])[1];
+      let val = t === "s" ? shared[+v] : t === "inlineStr" ? xmlText((inner.match(/<is>([\s\S]*?)<\/is>/) || [, ""])[1]) : v != null ? xmlText(v) : "";
+      if (t !== "s" && t !== "inlineStr" && t !== "str" && t !== "b" && v != null && v !== "") val = { num: +v };
+      if (ref) out[col(ref)] = val;
+    }
+    return out;
+  });
+}
+function readCsv(text) {
+  const sep = (text.split("\n")[0].match(/;/g) || []).length > (text.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === sep) { row.push(cur); cur = ""; }
+    else if (ch === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; } else if (ch !== "\r") cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+const pad = n => String(n).padStart(2, "0");
+function normDate(v) {
+  if (v && typeof v === "object") { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(v.num) * 864e5); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; }
+  const m = String(v || "").trim().match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  return m ? `${m[1]}-${pad(m[2])}-${pad(m[3])}` : "";
+}
+function normTime(v) {
+  if (v && typeof v === "object") { const mins = Math.round((v.num % 1) * 1440); v = `${pad(Math.floor(mins / 60))}:${pad(mins % 60)}`; }
+  const s = String(v || "").trim(); if (!s) return "";
+  const m = s.match(/^(\d{1,2})\s*[:hH]\s*(\d{2})?\s*([AaPp]\.?\s*[Mm]\.?)?$/);
+  if (!m) return s;
+  let h = +m[1]; const min = m[2] || "00", ap = m[3] ? m[3][0].toUpperCase() : "";
+  if (ap) return `${h}:${min} ${ap}M`;
+  if (h === 0) return `12:${min} AM`;
+  if (h < 12) return /^0\d/.test(s) ? `${h}:${min} AM` : s;      // "7:15" without AM/PM: keep as typed (don't guess)
+  return `${h === 12 ? 12 : h - 12}:${min} PM`;                   // 24-hour times: 18:00 / 18h00 → 6:00 PM
+}
+const normHome = v => /^(h|home|dom|domicile|vs|local)/i.test(String(v || "").trim()) ? "home" : /^(a|away|vis|visiteur|@|ext)/i.test(String(v || "").trim()) ? "away" : "";
+function rowsToGames(rows, where, problems) {
+  const games = [];
+  rows.forEach((r, i) => {
+    const cells = (r || []).map(c => c && typeof c === "object" ? c : String(c ?? "").trim());
+    if (!cells.some(c => c && (typeof c === "object" || c))) return;                 // empty row
+    if (i === 0 && /date/i.test(String(cells[0]))) return;                            // header row
+    const [d, t, ha, opp, rink, addr] = cells;
+    const date = normDate(d);
+    if (!date || !opp) { problems.push(`${where} line ${i + 1}: skipped (needs a date like 2027-01-07 and an opponent)`); return; }
+    games.push({ date, time: normTime(t), home: normHome(ha) || "home", opponent: String(opp), venue: String(rink || ""), address: String(addr || "") });
+  });
+  return games;
+}
+function collectGames(D, file, problems) {
+  const S = D.schedule || {};
+  let games = (S.games || []).filter(g => g && g.date);
+  if (S.paste) games = games.concat(rowsToGames(S.paste.split(/\r?\n/).map(l => l.includes("\t") ? l.split("\t") : l.split(/\s*[|;]\s*/)), `${file} pasted games`, problems));
+  if (S.importFile) {
+    const f = String(S.importFile).replace(/^\/+/, "");
+    try {
+      const buf = fs.readFileSync(f);
+      const rows = /\.xlsx$/i.test(f) ? readXlsx(buf) : readCsv(buf.toString("utf8").replace(/^\uFEFF/, ""));
+      games = games.concat(rowsToGames(rows, `${file} ${path.basename(f)}`, problems));
+    } catch (e) { problems.push(`${file}: could not read ${f} (${e.message})`); }
+  }
+  const seen = new Set();
+  return games.filter(g => { const k = `${g.date}|${String(g.opponent).toLowerCase()}`; if (seen.has(k)) return false; seen.add(k); return true; })
+              .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+}
+
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 if (fs.existsSync("images")) fs.cpSync("images", path.join(OUT, "images"), { recursive: true });
+if (fs.existsSync("templates")) fs.cpSync("templates", OUT, { recursive: true });   // e.g. /schedule-template.xlsx
 
 const design = fs.readFileSync("player.html", "utf8");
 const players = [];
@@ -46,6 +145,11 @@ for (const file of fs.readdirSync("players").filter(f => f.endsWith(".json")).so
   seen.add(slug);
   if (D.published === false) { console.log(`  hidden: ${slug}`); continue; }
 
+  if (D.schedule) {
+    const games = collectGames(D, file, problems);
+    D.schedule = { fullScheduleUrl: D.schedule.fullScheduleUrl || "", games };
+    if (games.length) console.log(`  schedule: ${slug}  ${games.length} game(s)`);
+  }
   const P = D.player || {};
   const name = `${P.firstName || ""} ${P.lastName || ""}`.trim() || "Player";
   const pos = P.position || "Player";
@@ -67,7 +171,7 @@ for (const file of fs.readdirSync("players").filter(f => f.endsWith(".json")).so
     `<meta name="twitter:card" content="${pic ? "summary_large_image" : "summary"}">`,
   ].filter(Boolean).join("\n");
 
-  const cfg = { base: "../", siteName, homeUrl: site.homeUrl || "https://www.s-45.ca", logo: site.logo || "", accentColor: accent, rosterLink: site.showRoster !== false };
+  const cfg = { base: "../", siteName, homeUrl: site.homeUrl || "https://www.s-45.ca", logo: site.logo || "", accentColor: accent, rosterLink: site.showRoster !== false, formKey: site.formKey || "" };
   let html = design
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(`${name} · ${tag} · Recruiting Profile`)}</title>`)
     .replace(/(<!-- SHARE:START[^>]*-->)[\s\S]*?(<!-- SHARE:END -->)/, `$1\n${tags}\n$2`)

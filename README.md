@@ -52,6 +52,21 @@ set its URL path to `jordan-reyes`, and add a Raw HTML element containing:
 
 Set that page's title, description and picture in systeme.io's SEO settings so shared links look right.
 
+## Contact form (Web3Forms)
+
+Messages from a profile go to the player's own **Contact form key** if one is set, otherwise to the
+**S-45 contact form key** in Site settings. Create a free key at web3forms.com with the email that should
+receive messages. No email address is shown on the profiles.
+
+## Schedule: three ways to enter games
+
+1. **Upload Excel schedule** — download the template (link under the field), one game per row, upload. Re-upload when it changes.
+2. **Paste games** — one per line: `2027-01-07 | 6:00 PM | away | Opponent | Rink | Address` (rows copied from Excel also work).
+3. **Games entered one by one** — for small corrections.
+
+Duplicates (same date + opponent) are merged; past games hide automatically. Lines that can't be read
+are listed in the Cloudflare build log. Profiles show the next game + 4 more, then "Show all upcoming games".
+
 ## Photos and link previews
 
 - JPEG, about 1600 px on the long side, under 500 KB. Hero photo: tall portrait, face in the top third.
