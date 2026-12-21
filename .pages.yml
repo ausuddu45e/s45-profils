@@ -2,8 +2,14 @@
 # Every save commits to GitHub; Cloudflare Pages rebuilds the site in about a minute.
 
 media:
-  input: images
-  output: images
+  - name: images
+    label: Photos
+    input: images
+    output: images
+  - name: schedules
+    label: Schedules
+    input: schedules
+    output: schedules
 
 content:
   - name: players
@@ -159,8 +165,19 @@ content:
         type: object
         fields:
           - { name: fullScheduleUrl, label: "Link to full team schedule (optional)", type: string }
+          - name: importFile
+            label: "Upload Excel schedule"
+            description: "[⬇ Download the Excel template](https://profils.s-45.ca/schedule-template.xlsx) — fill one game per row, save, then upload it here. Upload a new version whenever the schedule changes. A .csv file also works."
+            type: file
+            options:
+              media: schedules
+              extensions: [xlsx, csv]
+          - name: paste
+            label: "Paste games (one per line)"
+            description: "Format: `date | time | home or away | opponent | rink | address` — e.g. `2027-01-07 | 6:00 PM | away | Collège Notre-Dame | Université Laval PEPS B | Quebec City, QC`. Rows copied from Excel (6 columns) also work."
+            type: text
           - name: games
-            label: "Games (past games hide automatically)"
+            label: "Games entered one by one (optional — past games hide automatically)"
             type: object
             list: true
             fields:
@@ -200,10 +217,10 @@ content:
               values: [GPA, Average]
           - { name: gpa, label: "Grade", type: string, description: "e.g. 3.8 / 4.0 for a GPA, or 88% for an average" }
           - { name: gradYear, label: Graduation year, type: string }
-          - { name: notes, label: Notes, type: text }
+          - { name: notes, label: "Awards (one per line)", type: text, description: "e.g. 2025-26 Fall Term Honour Roll — press Enter between awards." }
           - { name: transcriptUrl, label: "Transcript link (optional, e.g. a shared Google Drive PDF)", type: string }
 
-      - { name: awards, label: Awards, type: string, list: true }
+      - { name: athletics, label: "Athletics (one per line)", type: text, description: "Athletic awards and distinctions, e.g. RSEQ U15 D2 Provincials Finalists (2025-26) — press Enter between items." }
 
       - name: faqs
         label: FAQs
@@ -231,8 +248,13 @@ content:
         fields:
           - { name: headline, label: Headline, type: string }
           - { name: message, label: Message, type: text }
-          - { name: email, label: "Parent / family email", type: string }
-          - { name: formEndpoint, label: "Form service URL (e.g. Formspree) — blank uses email", type: string }
+          - name: formKey
+            label: "Contact form key (Web3Forms) — leave blank to send messages to S-45"
+            description: "Create a free key at web3forms.com with the email that should receive messages, then paste it here. Messages from this profile then go straight to that inbox."
+            type: string
+            pattern:
+              regex: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?$"
+              message: "Paste the key exactly as Web3Forms sent it, e.g. 1a2b3c4d-1234-5678-9abc-1a2b3c4d5e6f"
           - name: socials
             label: Social links
             type: object
@@ -276,3 +298,10 @@ content:
       - { name: showRoster, label: "Show the list of all players at profils.s-45.ca", type: boolean }
       - { name: rosterTitle, label: "Player list title", type: string }
       - { name: rosterIntro, label: "Player list intro", type: text }
+      - name: formKey
+        label: "S-45 contact form key (Web3Forms)"
+        description: "Used by every profile that has no key of its own. Create a free key at web3forms.com with the email that should receive messages, then paste it here."
+        type: string
+        pattern:
+          regex: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?$"
+          message: "Paste the key exactly as Web3Forms sent it, e.g. 1a2b3c4d-1234-5678-9abc-1a2b3c4d5e6f"
