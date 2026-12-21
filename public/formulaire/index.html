@@ -113,7 +113,9 @@ input:focus,select,textarea:focus,button:focus-visible{outline:2px solid var(--a
 <label data-t="headshot">Photo principale (verticale, visage dans le tiers supérieur)</label>
 <div class="one"><img id="headPrev" alt="" hidden><input type="file" id="headshot" accept="image/jpeg,image/png,image/webp"></div>
 <label style="margin-top:16px" data-t="gallery">Galerie (jusqu'à 16 photos de match, d'équipe…)</label>
-<input type="file" id="gallery" accept="image/jpeg,image/png,image/webp" multiple>
+<div class="one"><label for="gallery" class="btn sm" style="margin:0;cursor:pointer" data-t="addPhotos">+ Ajouter des photos</label><span class="hint" style="margin:0" id="galCount"></span></div>
+<input type="file" id="gallery" accept="image/jpeg,image/png,image/webp" multiple class="trap">
+<p class="hint" style="margin-top:8px" data-t="galHint">Sélectionnez plusieurs photos à la fois (Ctrl + clic), ou ajoutez-en quelques-unes à la fois : elles s'ajoutent à la liste.</p>
 <div class="photos" id="galleryList"></div>
 <label style="margin-top:16px" data-t="teamLogo">Logo de l'équipe (facultatif)</label>
 <div class="one"><img id="logoPrev" alt="" hidden style="width:60px;height:60px;object-fit:contain"><input type="file" id="teamLogo" accept="image/png,image/jpeg"></div>
@@ -206,7 +208,7 @@ const T = {
     ep: "Elite Prospects link", commitment: "Commitment (if any)", season: "Current season",
     sMeas: "Measurables", height: "Height", weight: "Weight", hand: "Shoots / catches", left: "Left", right: "Right", birthYear: "Birth year",
     sPhotos: "Photos", photosHint: "Phone or camera photos are fine as they are (JPEG or PNG). They are resized automatically.",
-    headshot: "Main photo (vertical, face in the top third)", gallery: "Gallery (up to 16 game, team… photos)", teamLogo: "Team logo (optional)",
+    headshot: "Main photo (vertical, face in the top third)", addPhotos: "+ Add photos", galHint: "Select several photos at once (Ctrl + click), or add a few at a time: they are added to the list.", gallery: "Gallery (up to 16 game, team… photos)", teamLogo: "Team logo (optional)",
     sVideos: "Videos", videosHint: "Upload videos to YouTube as “Unlisted”, then paste the links here. The first video becomes the featured one.",
     addVideo: "+ Add a video", interview: "Interview (YouTube link, optional)", length: "Length",
     sStats: "Stats", statsHint: "One line per season, playoffs, provincials or tournament. Columns follow the position chosen.", addStat: "+ Add a line",
@@ -320,6 +322,7 @@ $("#gallery").onchange = async e => {
   e.target.value = ""; renderGallery();
 };
 function renderGallery() {
+  $("#galCount").textContent = `${gal.length} / 16 photos`;
   $("#galleryList").innerHTML = gal.map((g, i) => `<div class="ph"><img src="${g.url}" alt=""><button type="button" class="x" data-gdel="${i}" aria-label="${t("remove")}">×</button><input data-gcap="${i}" value="${esc(g.caption)}" placeholder="${esc(t("caption"))}" aria-label="${esc(t("caption"))}"></div>`).join("");
 }
 $("#galleryList").addEventListener("click", e => { const b = e.target.closest("[data-gdel]"); if (b) { gal.splice(+b.dataset.gdel, 1); renderGallery(); } });
