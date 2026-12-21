@@ -297,6 +297,9 @@ function render(D) {
   sec.push(["contact", "Contact", `<div class="card contact"><div><h2>${esc(C.headline || "Get in touch")}</h2><p style="color:#C9D2DC">${esc(C.message)}</p>${soc.length ? `<div class="socials">${soc.map(s => `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}</div>` : ""}</div>
     ${C.formKey || CFG.formKey ? `<form id="cf"><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"><label for="f-org">School / team</label><input id="f-org" name="organization"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea><input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn pri" type="submit">Send message</button><p class="note" id="cfS" role="status"></p></form>` : `<p class="note">Contact details coming soon.</p>`}</div>`]);
 
+  // section order on the profile (and in the menu bar)
+  const ORDER = ["bio", "stats", "highlights", "interview", "faqs", "academics", "schedule", "gallery", "coaches", "contact"];
+  sec.sort((x, y) => ORDER.indexOf(x[0]) - ORDER.indexOf(y[0]));
   const M = D.measurables || {};
   const meas = Array.isArray(M) ? M : [
     { label: "Height", value: M.height }, { label: "Weight", value: M.weight },
