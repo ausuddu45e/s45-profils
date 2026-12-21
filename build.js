@@ -12,7 +12,7 @@ const fs = require("fs");
 const path = require("path");
 
 const OUT = "dist";
-const RESERVED = new Set(["images", "players", "content", "dist", "index", "404", "admin"]);
+const RESERVED = new Set(["images", "players", "content", "dist", "index", "404", "admin", "formulaire", "api", "schedules", "templates", "functions", "lib", "public"]);
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -129,7 +129,8 @@ function collectGames(D, file, problems) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 // photos are copied by optimizeImages() at the end (resized/compressed when the image tool is available)
-if (fs.existsSync("templates")) fs.cpSync("templates", OUT, { recursive: true });   // e.g. /schedule-template.xlsx
+if (fs.existsSync("templates")) fs.cpSync("templates", OUT, { recursive: true });
+if (fs.existsSync("public")) fs.cpSync("public", OUT, { recursive: true });       // e.g. /formulaire/ (parent form)   // e.g. /schedule-template.xlsx
 
 const design = fs.readFileSync("player.html", "utf8");
 const players = [];

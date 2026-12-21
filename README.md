@@ -67,6 +67,22 @@ receive messages. No email address is shown on the profiles.
 Duplicates (same date + opponent) are merged; past games hide automatically. Lines that can't be read
 are listed in the Cloudflare build log. Profiles show the next game + 4 more, then "Show all upcoming games".
 
+## Parent form (profils.s-45.ca/formulaire)
+
+Families fill in a bilingual (FR/EN) form behind a family code. Each submission is saved straight into GitHub
+as a NEW, UNPUBLISHED player (with photos and schedule) in one commit, and you get an email (via the S-45
+Web3Forms key in Site settings) with the parent's contact details. Review it in Pages CMS → Players, fix what's
+needed, tick Published. Existing players are never overwritten (a second "Jane Doe" becomes jane-doe-2).
+
+Files: `public/formulaire/index.html` (the form), `functions/api/check.js` + `functions/api/submit.js`
+(Cloudflare runs these), `lib/form-lib.js` (shared code).
+
+Cloudflare → s45-profils → Settings → Variables and Secrets (type: Secret):
+- `FAMILY_CODE` — the code you give to families (change it any time, then redeploy)
+- `GITHUB_TOKEN` — fine-grained GitHub token, only the s45-profils repository, "Contents: Read and write"
+
+Tip: make the GitHub repository Private so unpublished submissions aren't visible there.
+
 ## Photos are optimized automatically
 
 On every build, photos larger than 1600 px or 350 KB are resized (longest side 1600 px) and compressed,

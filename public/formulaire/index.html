@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulaire de profil · Au sud du 45e</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1B2A;--card:#132538;--line:#253C53;--slate:#4A5E72;--ink:#F4F4F0;--mute:#9DAAB8;--accent:#C9993A;--err:#FF9B9B;--ok:#7BD88F;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1;margin:0}
+h1{font-size:clamp(40px,7vw,64px)}
+h2{font-size:30px;margin-bottom:6px}
+header{padding:28px 0 20px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 15% 0%,#1B3450,transparent 60%)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{color:var(--accent);font-weight:600;text-decoration:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{min-height:38px;padding:0 14px;border:0;background:none;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+header p{color:#C9D2DC;max-width:64ch;margin:10px 0 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px 14px}
+label{display:block;font-size:14px;color:#C9D2DC;margin-bottom:4px}
+label .req{color:var(--accent)}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0A1622;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#1B2A3A;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.rows{display:grid;gap:12px;margin-bottom:12px}
+.row{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px;background:#0F2131}
+.row .x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font-size:18px;line-height:1}
+.row .grid{padding-right:30px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.ph{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0A1622;position:relative}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ph input{border:0;border-top:1px solid var(--line);border-radius:0;font-size:14px;padding:8px}
+.ph .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
+.one{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.one img{width:90px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.check{display:flex;gap:12px;align-items:flex-start}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.msg{padding:12px 14px;border-radius:12px;margin:12px 0;font-size:15px}
+.msg.err{background:#3A1E26;color:var(--err)}
+.msg.ok{background:#1B3A2A;color:var(--ok)}
+.gate{max-width:440px;margin:40px auto}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 0 60px}
+.trap{position:absolute;left:-9999px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="bar"><a class="brand" href="/">Au sud du 45e</a>
+    <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+  <h1 data-t="title">Formulaire de profil joueur</h1>
+  <p data-t="intro">Remplissez ce formulaire pour créer le profil de recrutement de votre enfant. Au sud du 45e révise chaque profil avant sa mise en ligne.</p>
+</div></header>
+
+<main class="wrap">
+<!-- ===== code gate ===== -->
+<div id="gate" class="gate">
+  <section class="card">
+    <h2 data-t="gateTitle">Code d'accès</h2>
+    <p class="hint" data-t="gateHint">Entrez le code familial fourni par Au sud du 45e.</p>
+    <form id="gateForm"><label for="code" data-t="code">Code familial</label><input id="code" autocomplete="off" required>
+      <div id="gateMsg"></div><button class="btn pri" style="margin-top:12px;width:100%" data-t="continue">Continuer</button></form>
+  </section>
+</div>
+
+<!-- ===== the form ===== -->
+<form id="f" hidden novalidate>
+<input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="msg ok" data-t="english" style="margin-top:20px">Important : le profil s'adresse aux entraîneurs et recruteurs américains. Rédigez les textes du profil (biographie, réponses, distinctions) en anglais.</div>
+
+<section class="card"><h2 data-t="sPlayer">Joueur</h2>
+<div class="grid">
+  <div><label for="firstName"><span data-t="firstName">Prénom</span> <span class="req">*</span></label><input id="firstName" data-k="player.firstName" required></div>
+  <div><label for="lastName"><span data-t="lastName">Nom</span> <span class="req">*</span></label><input id="lastName" data-k="player.lastName" required></div>
+  <div><label for="number" data-t="number">Numéro</label><input id="number" data-k="player.number" inputmode="numeric"></div>
+  <div><label for="position"><span data-t="position">Position</span> <span class="req">*</span></label><select id="position" data-k="player.position" required><option value=""></option><option value="Goalie" data-t="goalie">Gardien</option><option value="Defence" data-t="defence">Défenseur</option><option value="Forward" data-t="forward">Attaquant</option></select></div>
+  <div><label for="nickname" data-t="nickname">Surnom</label><input id="nickname" data-k="player.nickname"></div>
+  <div><label for="gradYear" data-t="gradYear">Année de graduation (secondaire)</label><input id="gradYear" data-k="player.gradYear" inputmode="numeric" placeholder="2029"></div>
+  <div><label for="team" data-t="team">Équipe actuelle</label><input id="team" data-k="player.team"></div>
+  <div><label for="league" data-t="league">Ligue / niveau</label><input id="league" data-k="player.league" placeholder="RSEQ U18 D1"></div>
+  <div><label for="hometown" data-t="hometown">Ville d'origine (ville, province seulement)</label><input id="hometown" data-k="player.hometown" placeholder="Bromont, QC"></div>
+  <div><label for="ep" data-t="ep">Lien Elite Prospects</label><input id="ep" data-k="player.eliteProspects" type="url" placeholder="https://www.eliteprospects.com/player/…"></div>
+  <div><label for="commitment" data-t="commitment">Engagement (s'il y a lieu)</label><input id="commitment" data-k="player.commitment" placeholder="Committed to …"></div>
+  <div><label for="seasonLabel" data-t="season">Saison en cours</label><input id="seasonLabel" data-k="seasonLabel" placeholder="2026-27"></div>
+</div></section>
+
+<section class="card"><h2 data-t="sMeas">Mensurations</h2>
+<div class="grid">
+  <div><label for="height" data-t="height">Taille</label><input id="height" data-k="measurables.height" placeholder="5'11&quot;"></div>
+  <div><label for="weight" data-t="weight">Poids</label><input id="weight" data-k="measurables.weight" placeholder="165 lb"></div>
+  <div><label for="hand" data-t="hand">Lance / attrape</label><select id="hand" data-k="measurables.hand"><option value=""></option><option value="Left" data-t="left">Gauche</option><option value="Right" data-t="right">Droite</option></select></div>
+  <div><label for="birthYear" data-t="birthYear">Année de naissance</label><input id="birthYear" data-k="measurables.birthYear" inputmode="numeric" placeholder="2011"></div>
+</div></section>
+
+<section class="card"><h2 data-t="sPhotos">Photos</h2>
+<p class="hint" data-t="photosHint">Photos de téléphone ou d'appareil acceptées telles quelles (JPEG ou PNG). Elles sont réduites automatiquement.</p>
+<label data-t="headshot">Photo principale (verticale, visage dans le tiers supérieur)</label>
+<div class="one"><img id="headPrev" alt="" hidden><input type="file" id="headshot" accept="image/jpeg,image/png,image/webp"></div>
+<label style="margin-top:16px" data-t="gallery">Galerie (jusqu'à 16 photos de match, d'équipe…)</label>
+<input type="file" id="gallery" accept="image/jpeg,image/png,image/webp" multiple>
+<div class="photos" id="galleryList"></div>
+<label style="margin-top:16px" data-t="teamLogo">Logo de l'équipe (facultatif)</label>
+<div class="one"><img id="logoPrev" alt="" hidden style="width:60px;height:60px;object-fit:contain"><input type="file" id="teamLogo" accept="image/png,image/jpeg"></div>
+<div id="photoMsg"></div>
+</section>
+
+<section class="card"><h2 data-t="sVideos">Vidéos</h2>
+<p class="hint" data-t="videosHint">Téléversez les vidéos sur YouTube en mode « Non répertoriée », puis collez les liens ici. La première vidéo sera la vidéo principale.</p>
+<div class="rows" id="highlights"></div><button type="button" class="btn sm" data-add="highlights" data-t="addVideo">+ Ajouter une vidéo</button>
+<div class="grid" style="margin-top:16px">
+  <div><label for="ivYt" data-t="interview">Entrevue (lien YouTube, facultatif)</label><input id="ivYt" data-k="interview.youtube" type="url"></div>
+  <div><label for="ivLen" data-t="length">Durée</label><input id="ivLen" data-k="interview.length" placeholder="9:09"></div>
+</div></section>
+
+<section class="card"><h2 data-t="sStats">Statistiques</h2>
+<p class="hint" data-t="statsHint">Une ligne par saison, séries, championnat provincial ou tournoi. Les colonnes s'adaptent à la position choisie.</p>
+<div class="rows" id="stats"></div><button type="button" class="btn sm" data-add="stats" data-t="addStat">+ Ajouter une ligne</button>
+</section>
+
+<section class="card"><h2 data-t="sSched">Calendrier</h2>
+<div><label for="fullUrl" data-t="fullUrl">Lien vers le calendrier complet de l'équipe (facultatif)</label><input id="fullUrl" data-k="schedule.fullScheduleUrl" type="url"></div>
+<p class="hint" style="margin-top:14px"><span data-t="schedHint">Téléversez le gabarit Excel rempli</span> — <a href="/schedule-template.xlsx" data-t="tmpl">⬇ Télécharger le gabarit Excel</a></p>
+<input type="file" id="schedFile" accept=".xlsx,.csv">
+<div class="or" data-t="or">ou</div>
+<label for="paste" data-t="paste">Collez les matchs, un par ligne : date | heure | home ou away | adversaire | aréna | adresse</label>
+<textarea id="paste" data-k="schedule.paste" placeholder="2027-01-07 | 6:00 PM | away | Collège Notre-Dame | Université Laval PEPS B | Quebec City, QC"></textarea>
+</section>
+
+<section class="card"><h2><span data-t="sBio">Biographie</span> <small style="font-family:Inter;font-size:14px;color:var(--mute)">(English)</small></h2>
+<p class="hint" data-t="bioHint">3 à 5 paragraphes : style de jeu, forces, leadership, entraînement, objectifs. Laissez une ligne vide entre les paragraphes.</p>
+<textarea id="bio" data-k="bio" style="min-height:220px"></textarea></section>
+
+<section class="card"><h2><span data-t="sFaq">Questions / réponses</span> <small style="font-family:Inter;font-size:14px;color:var(--mute)">(English)</small></h2>
+<p class="hint" data-t="faqHint">Réponses du joueur, en anglais. Modifiez ou ajoutez des questions au besoin.</p>
+<div class="rows" id="faqs"></div><button type="button" class="btn sm" data-add="faqs" data-t="addFaq">+ Ajouter une question</button></section>
+
+<section class="card"><h2 data-t="sCoaches">Entraîneurs et références</h2>
+<p class="hint" data-t="coachHint">Indiquez le courriel ou le téléphone d'un entraîneur seulement avec sa permission.</p>
+<div class="rows" id="coaches"></div><button type="button" class="btn sm" data-add="coaches" data-t="addCoach">+ Ajouter un entraîneur</button></section>
+
+<section class="card"><h2 data-t="sAcad">Études et distinctions</h2>
+<div class="grid">
+  <div><label for="school" data-t="school">École</label><input id="school" data-k="academics.school"></div>
+  <div><label for="gradeType" data-t="gradeType">Type de note</label><select id="gradeType" data-k="academics.gradeType"><option value="Average" data-t="average">Moyenne</option><option value="GPA">GPA</option></select></div>
+  <div><label for="gpa" data-t="grade">Note</label><input id="gpa" data-k="academics.gpa" placeholder="87%"></div>
+  <div><label for="acGrad" data-t="gradYear">Année de graduation (secondaire)</label><input id="acGrad" data-k="academics.gradYear" inputmode="numeric"></div>
+</div>
+<div style="margin-top:12px"><label for="acNotes" data-t="acAwards">Distinctions scolaires (une par ligne, en anglais)</label><textarea id="acNotes" data-k="academics.notes"></textarea></div>
+<div style="margin-top:12px"><label for="athletics" data-t="athletics">Distinctions sportives (une par ligne, en anglais)</label><textarea id="athletics" data-k="athletics"></textarea></div>
+<div style="margin-top:12px"><label for="transcript" data-t="transcript">Lien vers le relevé de notes (facultatif)</label><input id="transcript" data-k="academics.transcriptUrl" type="url"></div>
+</section>
+
+<section class="card"><h2 data-t="sSocial">Réseaux sociaux (facultatif)</h2>
+<div class="grid">
+  <div><label for="ig">Instagram</label><input id="ig" data-k="social.instagram" type="url" placeholder="https://instagram.com/…"></div>
+  <div><label for="xx">X</label><input id="xx" data-k="social.x" type="url" placeholder="https://x.com/…"></div>
+</div></section>
+
+<section class="card"><h2 data-t="sParent">Parent (privé)</h2>
+<p class="hint" data-t="parentHint">Pour joindre la famille au sujet du profil. Ces renseignements ne sont pas publiés.</p>
+<div class="grid">
+  <div><label for="pName"><span data-t="pName">Nom du parent</span> <span class="req">*</span></label><input id="pName" data-k="parent.name" required autocomplete="name"></div>
+  <div><label for="pEmail"><span data-t="pEmail">Courriel</span> <span class="req">*</span></label><input id="pEmail" data-k="parent.email" type="email" required autocomplete="email"></div>
+  <div><label for="pPhone" data-t="pPhone">Téléphone</label><input id="pPhone" data-k="parent.phone" type="tel" autocomplete="tel"></div>
+</div>
+<div class="check" style="margin-top:16px"><input type="checkbox" id="consent" required><label for="consent" style="margin:0" data-t="consent">Je suis le parent ou tuteur légal de ce joueur et j'autorise Au sud du 45e à publier ces renseignements et ces photos sur son profil de recrutement.</label></div>
+</section>
+
+<div id="formMsg"></div>
+<div class="foot"><button class="btn pri" id="submit" data-t="submit">Envoyer le profil</button><span class="hint" style="margin:0" data-t="draft">Vos réponses sont gardées sur cet appareil jusqu'à l'envoi.</span></div>
+</form>
+
+<!-- ===== done ===== -->
+<section class="card" id="done" hidden style="margin:40px 0">
+  <h2 data-t="doneTitle">Merci!</h2>
+  <p data-t="doneText">Le profil a bien été reçu. Au sud du 45e le révisera et vous écrira avant sa mise en ligne.</p>
+</section>
+</main>
+
+<script>
+{
+const T = {
+  fr: {},   // filled from the page's own French text
+  en: {
+    title: "Player profile form", intro: "Fill in this form to create your child's recruiting profile. Au sud du 45e reviews every profile before it goes online.",
+    gateTitle: "Access code", gateHint: "Enter the family code provided by Au sud du 45e.", code: "Family code", continue: "Continue",
+    english: "Important: the profile is written for American coaches and recruiters. Please write the profile texts (biography, answers, awards) in English.",
+    sPlayer: "Player", firstName: "First name", lastName: "Last name", number: "Number", position: "Position", goalie: "Goalie", defence: "Defence", forward: "Forward",
+    nickname: "Nickname", gradYear: "High school graduation year", team: "Current team", league: "League / level", hometown: "Hometown (city, province only)",
+    ep: "Elite Prospects link", commitment: "Commitment (if any)", season: "Current season",
+    sMeas: "Measurables", height: "Height", weight: "Weight", hand: "Shoots / catches", left: "Left", right: "Right", birthYear: "Birth year",
+    sPhotos: "Photos", photosHint: "Phone or camera photos are fine as they are (JPEG or PNG). They are resized automatically.",
+    headshot: "Main photo (vertical, face in the top third)", gallery: "Gallery (up to 16 game, team… photos)", teamLogo: "Team logo (optional)",
+    sVideos: "Videos", videosHint: "Upload videos to YouTube as “Unlisted”, then paste the links here. The first video becomes the featured one.",
+    addVideo: "+ Add a video", interview: "Interview (YouTube link, optional)", length: "Length",
+    sStats: "Stats", statsHint: "One line per season, playoffs, provincials or tournament. Columns follow the position chosen.", addStat: "+ Add a line",
+    sSched: "Schedule", fullUrl: "Link to the team's full schedule (optional)", schedHint: "Upload the completed Excel template", tmpl: "⬇ Download the Excel template", or: "or",
+    paste: "Paste games, one per line: date | time | home or away | opponent | rink | address",
+    sBio: "Biography", bioHint: "3 to 5 paragraphs: playing style, strengths, leadership, training, goals. Leave a blank line between paragraphs.",
+    sFaq: "Questions & answers", faqHint: "The player's answers, in English. Edit or add questions as needed.", addFaq: "+ Add a question",
+    sCoaches: "Coaches & references", coachHint: "Only include a coach's email or phone with their permission.", addCoach: "+ Add a coach",
+    sAcad: "Academics & awards", school: "School", gradeType: "Grade type", average: "Average", grade: "Grade",
+    acAwards: "Academic awards (one per line, in English)", athletics: "Athletic awards (one per line, in English)", transcript: "Transcript link (optional)",
+    sSocial: "Social media (optional)", sParent: "Parent (private)", parentHint: "So we can reach the family about the profile. This is not published.",
+    pName: "Parent's name", pEmail: "Email", pPhone: "Phone",
+    consent: "I am this player's parent or legal guardian and I authorize Au sud du 45e to publish this information and these photos on the recruiting profile.",
+    submit: "Send the profile", draft: "Your answers are kept on this device until you send them.",
+    doneTitle: "Thank you!", doneText: "The profile was received. Au sud du 45e will review it and write to you before it goes online.",
+    // dynamic
+    vTitle: "Title", vLink: "YouTube link", sSeason: "Season", sType: "Type", tSeason: "Season", tPlayoffs: "Playoffs", tProv: "Provincials", tOther: "Other", tOtherName: "Name if Other", sTeam: "Team",
+    q: "Question", a: "Answer", cName: "Name", cRole: "Role / team", cYears: "Years", cBio: "Short bio", cEmail: "Email (with permission)", cPhone: "Phone (with permission)",
+    caption: "Caption (optional)", remove: "Remove",
+    eCode: "This code isn't right. Check with Au sud du 45e.", eSetup: "The form isn't set up yet. Please contact Au sud du 45e.", eNet: "Connection problem. Please try again.",
+    eReq: "Please fill in the required fields (marked *) and tick the consent box.", ePhoto: "This photo format can't be read here. Please use a JPEG or PNG (on iPhone: Settings → Camera → Formats → Most Compatible).",
+    eBig: "The submission is too large. Remove a few photos and try again.", eSave: "The profile couldn't be saved. Please try again in a few minutes.",
+    sending: "Sending… (photos can take a minute)", pickPos: "Choose the position above to see the right columns."
+  }
+};
+const FR_EXTRA = {
+  vTitle: "Titre", vLink: "Lien YouTube", sSeason: "Saison", sType: "Type", tSeason: "Saison", tPlayoffs: "Séries", tProv: "Provinciaux", tOther: "Autre", tOtherName: "Nom si Autre", sTeam: "Équipe",
+  q: "Question", a: "Réponse (en anglais)", cName: "Nom", cRole: "Rôle / équipe", cYears: "Années", cBio: "Courte bio (en anglais)", cEmail: "Courriel (avec permission)", cPhone: "Téléphone (avec permission)",
+  caption: "Légende (facultatif)", remove: "Retirer",
+  eCode: "Ce code n'est pas valide. Vérifiez auprès d'Au sud du 45e.", eSetup: "Le formulaire n'est pas encore configuré. Communiquez avec Au sud du 45e.", eNet: "Problème de connexion. Veuillez réessayer.",
+  eReq: "Veuillez remplir les champs obligatoires (marqués *) et cocher la case d'autorisation.", ePhoto: "Ce format de photo ne peut pas être lu ici. Utilisez un JPEG ou PNG (sur iPhone : Réglages → Appareil photo → Formats → Le plus compatible).",
+  eBig: "L'envoi est trop volumineux. Retirez quelques photos et réessayez.", eSave: "Le profil n'a pas pu être enregistré. Veuillez réessayer dans quelques minutes.",
+  sending: "Envoi en cours… (les photos peuvent prendre une minute)", pickPos: "Choisissez la position plus haut pour voir les bonnes colonnes."
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+$$("[data-t]").forEach(el => { T.fr[el.dataset.t] = el.textContent; });
+Object.assign(T.fr, FR_EXTRA);
+let lang = store.get("s45lang") || (/^en/i.test(navigator.language) ? "en" : "fr");
+const t = k => (T[lang] && T[lang][k]) || T.fr[k] || k;
+function setLang(l) {
+  lang = l; store.set("s45lang", l); document.documentElement.lang = l;
+  $$("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.title = (l === "en" ? "Player profile form" : "Formulaire de profil") + " · Au sud du 45e";
+  ["highlights", "stats", "faqs", "coaches"].forEach(rerender);
+  renderGallery();
+}
+$$(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const msg = (box, text, kind = "err") => { $(box).innerHTML = text ? `<div class="msg ${kind}" role="${kind === "err" ? "alert" : "status"}">${esc(text)}</div>` : ""; };
+
+// ---------- repeating rows ----------
+const DEFAULT_FAQ = ["What are your hockey goals?", "What player do you model your game after?", "What do you bring to a team?"];
+const R = { highlights: [{}], stats: [{}], faqs: DEFAULT_FAQ.map(q => ({ q })), coaches: [{}] };
+const fld = (list, i, key, label, attrs = "") => `<div><label for="${list}-${i}-${key}">${esc(label)}</label><input id="${list}-${i}-${key}" data-r="${list}" data-i="${i}" data-f="${key}" value="${esc(R[list][i][key])}" ${attrs}></div>`;
+const area = (list, i, key, label) => `<div style="grid-column:1/-1"><label for="${list}-${i}-${key}">${esc(label)}</label><textarea id="${list}-${i}-${key}" data-r="${list}" data-i="${i}" data-f="${key}" style="min-height:80px">${esc(R[list][i][key])}</textarea></div>`;
+const goalie = () => $("#position").value === "Goalie";
+function rowHtml(list, r, i) {
+  let g = "";
+  if (list === "highlights") g = fld(list, i, "title", t("vTitle")) + fld(list, i, "youtube", t("vLink"), 'type="url" placeholder="https://youtu.be/…"') + fld(list, i, "length", t("length"), 'placeholder="5:19"');
+  if (list === "faqs") g = fld(list, i, "q", t("q")) + area(list, i, "a", t("a"));
+  if (list === "coaches") g = fld(list, i, "name", t("cName")) + fld(list, i, "role", t("cRole")) + fld(list, i, "years", t("cYears"), 'placeholder="2025-2026"') + fld(list, i, "email", t("cEmail"), 'type="email"') + fld(list, i, "phone", t("cPhone"), 'type="tel"') + area(list, i, "bio", t("cBio"));
+  if (list === "stats") {
+    const sel = `<div><label for="stats-${i}-type">${t("sType")}</label><select id="stats-${i}-type" data-r="stats" data-i="${i}" data-f="type">${[["season", "tSeason"], ["playoffs", "tPlayoffs"], ["provincials", "tProv"], ["other", "tOther"]].map(([v, k]) => `<option value="${v}"${(r.type || "season") === v ? " selected" : ""}>${t(k)}</option>`).join("")}</select></div>`;
+    const cols = goalie() ? [["gp", "GP"], ["w", "W"], ["l", "L"], ["gaa", "GAA"], ["svp", "SV%"], ["so", "SO"]] : [["gp", "GP"], ["g", "G"], ["a", "A"], ["pim", "PIM"], ["plusMinus", "+/-"]];
+    g = fld(list, i, "season", t("sSeason"), 'placeholder="2026-27"') + sel + fld(list, i, "typeOther", t("tOtherName")) + fld(list, i, "team", t("sTeam"))
+      + cols.map(([k, l]) => fld(list, i, k, l, k === "gaa" || k === "svp" ? 'inputmode="decimal"' : 'inputmode="numeric"')).join("");
+  }
+  return `<div class="row"><button type="button" class="x" data-del="${list}" data-i="${i}" aria-label="${t("remove")}">×</button><div class="grid">${g}</div></div>`;
+}
+function rerender(list) {
+  const box = $("#" + list);
+  box.innerHTML = (list === "stats" && !$("#position").value ? `<p class="hint">${esc(t("pickPos"))}</p>` : "") + R[list].map((r, i) => rowHtml(list, r, i)).join("");
+}
+document.addEventListener("input", e => { const d = e.target.dataset; if (d.r) { R[d.r][+d.i][d.f] = e.target.value; saveDraft(); } else if (e.target.dataset.k) saveDraft(); });
+document.addEventListener("change", e => { const d = e.target.dataset; if (d.r) { R[d.r][+d.i][d.f] = e.target.value; saveDraft(); } if (e.target.id === "position") rerender("stats"); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-add]"); if (a) { R[a.dataset.add].push({}); rerender(a.dataset.add); saveDraft(); }
+  const d = e.target.closest("[data-del]"); if (d) { R[d.dataset.del].splice(+d.dataset.i, 1); rerender(d.dataset.del); saveDraft(); }
+});
+
+// ---------- simple fields + draft ----------
+const DRAFT = "s45draft";
+function saveDraft() { const v = {}; $$("[data-k]").forEach(el => v[el.dataset.k] = el.value); store.set(DRAFT, JSON.stringify({ v, R })); }
+function loadDraft() {
+  try { const d = JSON.parse(store.get(DRAFT) || "null"); if (!d) return;
+    $$("[data-k]").forEach(el => { if (d.v && d.v[el.dataset.k] != null) el.value = d.v[el.dataset.k]; });
+    for (const k of Object.keys(R)) if (d.R && Array.isArray(d.R[k])) R[k] = d.R[k];
+  } catch (e) {}
+}
+const setPath = (o, path, v) => { const ks = path.split("."); let x = o; ks.slice(0, -1).forEach(k => x = x[k] = x[k] || {}); x[ks.at(-1)] = v; };
+
+// ---------- photos (resized in the browser) ----------
+const MAXPX = 1600;
+async function shrink(file, keepPng) {
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (e) { throw new Error("photo"); }
+  const s = Math.min(1, MAXPX / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);
+  const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(bmp, 0, 0, w, h);
+  const type = keepPng && file.type === "image/png" ? "image/png" : "image/jpeg";
+  const url = c.toDataURL(type, 0.85);
+  return { type, b64: url.slice(url.indexOf(",") + 1), url, name: file.name };
+}
+let head = null, logo = null; const gal = [];
+$("#headshot").onchange = async e => { msg("#photoMsg", ""); const f = e.target.files[0]; if (!f) return; try { head = await shrink(f); $("#headPrev").src = head.url; $("#headPrev").hidden = false; } catch (er) { e.target.value = ""; msg("#photoMsg", t("ePhoto")); } };
+$("#teamLogo").onchange = async e => { msg("#photoMsg", ""); const f = e.target.files[0]; if (!f) return; try { logo = await shrink(f, true); $("#logoPrev").src = logo.url; $("#logoPrev").hidden = false; } catch (er) { e.target.value = ""; msg("#photoMsg", t("ePhoto")); } };
+$("#gallery").onchange = async e => {
+  msg("#photoMsg", "");
+  for (const f of [...e.target.files]) { if (gal.length >= 16) break; try { gal.push({ ...(await shrink(f)), caption: "" }); } catch (er) { msg("#photoMsg", t("ePhoto")); } }
+  e.target.value = ""; renderGallery();
+};
+function renderGallery() {
+  $("#galleryList").innerHTML = gal.map((g, i) => `<div class="ph"><img src="${g.url}" alt=""><button type="button" class="x" data-gdel="${i}" aria-label="${t("remove")}">×</button><input data-gcap="${i}" value="${esc(g.caption)}" placeholder="${esc(t("caption"))}" aria-label="${esc(t("caption"))}"></div>`).join("");
+}
+$("#galleryList").addEventListener("click", e => { const b = e.target.closest("[data-gdel]"); if (b) { gal.splice(+b.dataset.gdel, 1); renderGallery(); } });
+$("#galleryList").addEventListener("input", e => { const i = e.target.dataset.gcap; if (i != null) gal[+i].caption = e.target.value; });
+const fileB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
+
+// ---------- code gate ----------
+let CODE = "";
+async function post(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  return { status: r.status, ...j };
+}
+$("#gateForm").onsubmit = async e => {
+  e.preventDefault(); msg("#gateMsg", "");
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  try {
+    const r = await post("/api/check", { code: $("#code").value.trim() });
+    if (r.ok) { CODE = $("#code").value.trim(); store.set("s45code", CODE); openForm(); }
+    else msg("#gateMsg", r.error === "not_configured" ? t("eSetup") : t("eCode"));
+  } catch (er) { msg("#gateMsg", t("eNet")); }
+  btn.disabled = false;
+};
+function openForm() { $("#gate").hidden = true; $("#f").hidden = false; }
+
+// ---------- submit ----------
+$("#f").onsubmit = async e => {
+  e.preventDefault(); msg("#formMsg", "");
+  const need = ["#firstName", "#lastName", "#position", "#pName", "#pEmail"].some(s => !$(s).value.trim()) || !$("#consent").checked;
+  if (need) { msg("#formMsg", t("eReq")); return; }
+  const data = {}; $$("[data-k]").forEach(el => setPath(data, el.dataset.k, el.value.trim()));
+  data.highlights = R.highlights; data.stats = R.stats; data.faqs = R.faqs; data.coaches = R.coaches; data.consent = true;
+  data.contact = { socials: [["Instagram", data.social?.instagram], ["X", data.social?.x]].filter(s => s[1]).map(([label, url]) => ({ label, url })) };
+  const parent = data.parent || {}; delete data.parent; delete data.social;
+  const photos = [];
+  if (head) photos.push({ role: "headshot", b64: head.b64, type: head.type });
+  if (logo) photos.push({ role: "teamLogo", b64: logo.b64, type: logo.type });
+  gal.forEach(g => photos.push({ role: "gallery", b64: g.b64, type: g.type, name: g.name, caption: g.caption }));
+  let scheduleFile = null; const sf = $("#schedFile").files[0];
+  if (sf) scheduleFile = { name: sf.name, b64: await fileB64(sf) };
+  const btn = $("#submit"); btn.disabled = true; msg("#formMsg", t("sending"), "ok");
+  try {
+    const r = await post("/api/submit", { code: CODE, website: $(".trap").value, data, photos, scheduleFile });
+    if (!r.ok) { msg("#formMsg", r.error === "bad_code" ? t("eCode") : r.status === 413 ? t("eBig") : r.error === "not_configured" ? t("eSetup") : t("eSave")); btn.disabled = false; return; }
+    if (r.notifyKey) {           // email to Au sud du 45e (parent details are only in this email, never published)
+      fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({
+        access_key: r.notifyKey, subject: `New profile submitted: ${r.name}`, from_name: "S-45 parent form",
+        player: r.name, profile_address: `https://profils.s-45.ca/${r.slug}/ (unpublished, review in Pages CMS)`,
+        parent_name: parent.name, email: parent.email, parent_phone: parent.phone || "", photos: String(r.photos), language: lang,
+      }) }).catch(() => {});
+    }
+    store.del(DRAFT);
+    $("#f").hidden = true; $("#done").hidden = false; scrollTo(0, 0);
+  } catch (er) { msg("#formMsg", t("eNet")); btn.disabled = false; }
+};
+
+// ---------- start ----------
+loadDraft();
+["highlights", "stats", "faqs", "coaches"].forEach(rerender);
+setLang(lang);
+const saved = store.get("s45code"); if (saved) $("#code").value = saved;
+}
+</script>
+</body>
+</html>
