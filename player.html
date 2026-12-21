@@ -58,6 +58,7 @@ section.blk{padding:56px 0 8px}
 .meta .nick{font-size:.8em;color:var(--mute)}
 .team{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:#C9D2DC;font-weight:600;font-size:15px}
 .team img{width:24px;height:24px;border-radius:6px}
+.team .ep{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:22px 0 14px}
 .meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));background:rgba(19,37,56,.88);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .meas div{padding:14px 10px;text-align:center;border-left:1px solid var(--line)}
@@ -87,7 +88,8 @@ nav.sn a.on{background:var(--accent);color:var(--on-accent);border-color:var(--a
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th:nth-child(-n+2),td:nth-child(-n+2),.st th:nth-child(3),.st td:nth-child(3){text-align:left}
+.st td:nth-child(2){color:var(--mute)}
 th{color:var(--mute);font-weight:600;font-size:13px}
 tbody tr:first-child td{color:var(--accent);font-weight:600}
 /* ---------- schedule ---------- */
@@ -161,7 +163,12 @@ footer small a{color:var(--mute)}
 <script>
 {
 const $ = s => document.querySelector(s);
-const CFG = window.SITE || {};                 // filled in by build.js: { base: "../", siteName, homeUrl, logo }
+const CFG = window.SITE || {};
+const HEX = /^#[0-9a-f]{6}$/i;
+// Colour from the form: a dropdown value, or "other" + a custom code. Invalid codes are ignored.
+const pickColor = o => { if (!o) return ""; const v = o.accentColor === "other" ? o.customColor : o.accentColor; return HEX.test(v || "") ? v : ""; };
+// Button text: navy on light colours, white on dark ones, so it always stays readable
+const onColor = h => { const n = parseInt(h.slice(1), 16), L = (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; return L > 0.55 ? "#0D1B2A" : "#FFFFFF"; };                 // filled in by build.js: { base: "../", siteName, homeUrl, logo }
 const asset = p => !p ? "" : /^(https?:|data:|\/)/.test(p) ? p : (CFG.base || "") + p;  // photo paths work from any page depth
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const has = v => Array.isArray(v) ? v.length > 0 : v && (typeof v !== "object" || Object.values(v).some(x => x !== "" && x != null));
@@ -173,14 +180,15 @@ const video = (v, big) => {
   if (!id) return `<div class="vid empty">${esc(v.title || "Video")}<br>Paste a YouTube link in the editor</div>`;
   return `<div class="vid" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><button data-yt="${id}" aria-label="Play ${esc(v.title)}"><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>${big ? `<span>${esc(v.title)}</span><span>${esc(v.length)}</span>` : ""}</button></div>`;
 };
+const isHome = g => g.home === true || g.home === "home";
 const parseDate = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, m - 1, d); };
 const today = () => { const t = new Date(); t.setHours(0,0,0,0); return t; };
 const fmt = (d, o) => d.toLocaleDateString("en-US", o);
 
 function render(D) {
-  const P = D.player || {}, S = { ...(D.site || {}), accentColor: D.accentColor || (D.site || {}).accentColor || CFG.accentColor, seasonLabel: D.seasonLabel || (D.site || {}).seasonLabel };
+  const P = D.player || {}, S = { ...(D.site || {}), accentColor: pickColor(D) || pickColor(D.site) || CFG.accentColor, seasonLabel: D.seasonLabel || (D.site || {}).seasonLabel };
   const r = document.documentElement.style;
-  if (S.accentColor) r.setProperty("--accent", S.accentColor);
+  if (S.accentColor) { r.setProperty("--accent", S.accentColor); r.setProperty("--on-accent", onColor(S.accentColor)); }
   if (S.backgroundColor) r.setProperty("--bg", S.backgroundColor);
   const full = `${P.firstName || ""} ${P.lastName || ""}`.trim();
   document.title = `${full} · #${P.number} ${P.position} · Recruiting Profile`;
@@ -197,16 +205,26 @@ function render(D) {
       (rest.length ? `<div class="clips">${rest.map(v => `<div>${video(v)}<div class="lbl"><span>${esc(v.title)}</span><span>${esc(v.length)}</span></div></div>`).join("")}</div>` : "")]);
   }
 
-  if (D.stats && has(D.stats.rows))
-    sec.push(["stats", "Stats", head("Stats", S.seasonLabel) + `<div class="card scroll"><table><thead><tr>${D.stats.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${D.stats.rows.map(row => `<tr>${(row.cells || row).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`]);
+  const isG = /goal/i.test(P.position || "");
+  const TYPES = { season: "Season", playoffs: "Playoffs", provincials: "Provincials" };
+  const num = v => v === 0 ? "0" : (v ?? "") === "" ? "" : String(v);
+  const pm = v => (v ?? "") === "" ? "" : (+v > 0 ? "+" + v : String(v));
+  const STAT = isG
+    ? { rows: D.stats?.goalie, cols: [["GP", r => num(r.gp)], ["W", r => num(r.w)], ["L", r => num(r.l)], ["GAA", r => r.gaa], ["SV%", r => r.svp], ["SO", r => num(r.so)]] }
+    : { rows: D.stats?.skater, cols: [["GP", r => num(r.gp)], ["G", r => num(r.g)], ["A", r => num(r.a)], ["PTS", r => (r.g ?? "") === "" && (r.a ?? "") === "" ? "" : String((+r.g || 0) + (+r.a || 0))], ["PIM", r => num(r.pim)], ["+/-", r => pm(r.plusMinus)]] };
+  if (has(STAT.rows)) {
+    const lbl = r => r.type === "other" ? (r.typeOther || "Other") : (TYPES[r.type] || "");
+    sec.push(["stats", "Stats", head("Stats", S.seasonLabel) + `<div class="card scroll"><table class="st"><thead><tr><th>Season</th><th>Type</th><th>Team</th>${STAT.cols.map(c => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${STAT.rows.map(r => `<tr><td>${esc(r.season)}</td><td>${esc(lbl(r))}</td><td>${esc(r.team)}</td>${STAT.cols.map(c => `<td>${esc(c[1](r))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`]);
+  } else if (D.stats && has(D.stats.rows))   // older free-form table
+    sec.push(["stats", "Stats", head("Stats", S.seasonLabel) + `<div class="card scroll"><table><thead><tr>${(D.stats.columns || []).map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${D.stats.rows.map(row => `<tr>${(row.cells || row).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`]);
 
   if (D.schedule && has(D.schedule.games)) {
     const up = D.schedule.games.map(g => ({ ...g, d: parseDate(g.date) })).filter(g => g.d >= today()).sort((a, b) => a.d - b.d);
     let h = head("Game schedule", up.length ? `${up.length} upcoming` : "");
     if (up.length) {
-      const n = up[0], vs = n.home ? "vs" : "@";
+      const n = up[0], vs = isHome(n) ? "vs" : "@";
       h += `<div class="card next"><span class="k">Next game · ${esc(fmt(n.d, { weekday: "short", month: "short", day: "numeric" }))} · ${esc(n.time)}</span><h3>${esc(P.team)} ${vs} ${esc(n.opponent)}</h3><span>${esc(n.venue)}</span><span class="note">${esc(n.address)}</span></div>`;
-      if (up.length > 1) h += `<div class="games">${up.slice(1).map(g => `<div class="card g"><div class="d">${esc(fmt(g.d, { month: "short", day: "numeric" }))}<small>${esc(g.time)}</small></div><div><b>${g.home ? "vs" : "@"} ${esc(g.opponent)}</b><p>${esc(g.venue)}</p></div></div>`).join("")}</div>`;
+      if (up.length > 1) h += `<div class="games">${up.slice(1).map(g => `<div class="card g"><div class="d">${esc(fmt(g.d, { month: "short", day: "numeric" }))}<small>${esc(g.time)}</small></div><div><b>${isHome(g) ? "vs" : "@"} ${esc(g.opponent)}</b><p>${esc(g.venue)}</p></div></div>`).join("")}</div>`;
     } else h += `<p class="note">No upcoming games posted yet.</p>`;
     if (D.schedule.fullScheduleUrl) h += `<p><a href="${esc(D.schedule.fullScheduleUrl)}" target="_blank" rel="noopener">Full team schedule →</a></p>`;
     sec.push(["schedule", "Schedule", h]);
@@ -223,7 +241,7 @@ function render(D) {
 
   const A = D.academics;
   if (has(A) || has(D.awards)) {
-    const rows = [["School", A?.school], ["Grad year", A?.gradYear], ["GPA", A?.gpa], ["Notes", A?.notes]].filter(x => x[1]);
+    const rows = [["School", A?.school], ["Grad year", A?.gradYear], [A?.gradeType || "GPA", A?.gpa], ["Notes", A?.notes]].filter(x => x[1]);
     sec.push(["academics", "Academics", head("Academics & awards") + `<div class="two">` +
       (rows.length ? `<div class="card ac"><h3>Academics</h3><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${A?.transcriptUrl ? `<p><a href="${esc(A.transcriptUrl)}" target="_blank" rel="noopener">View transcript →</a></p>` : ""}</div>` : "") +
       (has(D.awards) ? `<div class="card ac"><h3>Awards</h3><ul>${D.awards.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : "") + `</div>`]);
@@ -240,6 +258,11 @@ function render(D) {
   sec.push(["contact", "Contact", `<div class="card contact"><div><h2>${esc(C.headline || "Get in touch")}</h2><p style="color:#C9D2DC">${esc(C.message)}</p>${C.email ? `<p class="note">Or email <a href="mailto:${esc(C.email)}">${esc(C.email)}</a></p>` : ""}${soc.length ? `<div class="socials">${soc.map(s => `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}</div>` : ""}</div>
     <form id="cf"><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"><label for="f-org">School / team</label><input id="f-org" name="organization"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea><button class="btn pri" type="submit">Send message</button><p class="note" id="cfS" role="status"></p></form></div>`]);
 
+  const M = D.measurables || {};
+  const meas = Array.isArray(M) ? M : [
+    { label: "Height", value: M.height }, { label: "Weight", value: M.weight },
+    { label: isG ? "Catches" : "Shoots", value: M.hand }, { label: "Born", value: M.birthYear || P.birthYear },
+  ].filter(m => m.value);
   const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>`;
   $("#app").innerHTML = `
   <header class="hero">
@@ -248,9 +271,9 @@ function render(D) {
     <div class="wrap hi">
       <h1>${esc(P.firstName)}<br>${esc(P.lastName)}</h1>
       <div class="meta">${P.number ? `<span class="num">#${esc(P.number)}</span>` : ""}<span>${esc(P.position)}</span>${P.nickname ? `<span class="nick">“${esc(P.nickname)}”</span>` : ""}${P.gradYear ? `<span class="nick">Class of ${esc(P.gradYear)}</span>` : ""}</div>
-      <div class="team">${P.teamLogo ? `<img src="${esc(asset(P.teamLogo))}" alt="">` : ""}<span>${esc(P.team)}</span>${P.league ? `<span>|</span><span>${esc(P.league)}</span>` : ""}${P.hometown ? `<span>|</span><span>${esc(P.hometown)}</span>` : ""}</div>
+      <div class="team">${P.teamLogo ? `<img src="${esc(asset(P.teamLogo))}" alt="">` : ""}<span>${esc(P.team)}</span>${P.league ? `<span>|</span><span>${esc(P.league)}</span>` : ""}${P.hometown ? `<span>|</span><span>${esc(P.hometown)}</span>` : ""}${/^https?:\/\//.test(P.eliteProspects || "") ? `<span>|</span><a class="ep" href="${esc(P.eliteProspects)}" target="_blank" rel="noopener">Elite Prospects</a>` : ""}</div>
       <div class="cta"><a class="btn pri" href="#${sec.find(s => s[0] === "highlights") ? "highlights" : "bio"}">▶ Watch highlights</a><a class="btn" href="#contact">Contact</a></div>
-      ${has(D.measurables) ? `<div class="meas">${D.measurables.map(m => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>` : ""}
+      ${meas.length ? `<div class="meas">${meas.map(m => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>` : ""}
     </div>
   </header>
   <nav class="sn" aria-label="Sections"><div class="wrap">${sec.map(([id, l]) => `<a href="#${id}" data-s="${id}">${l}</a>`).join("")}</div></nav>
