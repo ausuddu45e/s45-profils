@@ -24,7 +24,9 @@ const base = (site.baseUrl || process.env.CF_PAGES_URL || "").replace(/\/+$/, ""
 const abs = p => !p ? "" : /^https?:\/\//.test(p) ? p : base ? `${base}/${String(p).replace(/^\/+/, "")}` : "";
 const isPhoto = p => /\.(jpe?g|png|webp)$/i.test(p || "");
 const siteName = site.siteName || "Au sud du 45e";
-const accent = site.accentColor || "#C9993A";
+const HEX = /^#[0-9a-f]{6}$/i;
+const siteColor = site.accentColor === "other" ? site.customColor : site.accentColor;
+const accent = HEX.test(siteColor || "") ? siteColor : "#C9993A";
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
