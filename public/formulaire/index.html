@@ -149,8 +149,13 @@ input:focus,select,textarea:focus,button:focus-visible{outline:2px solid var(--a
 <textarea id="bio" data-k="bio" style="min-height:220px"></textarea></section>
 
 <section class="card"><h2><span data-t="sFaq">Questions / réponses</span> <small style="font-family:Inter;font-size:14px;color:var(--mute)">(English)</small></h2>
-<p class="hint" data-t="faqHint">Réponses du joueur, en anglais. Modifiez ou ajoutez des questions au besoin.</p>
-<div class="rows" id="faqs"></div><button type="button" class="btn sm" data-add="faqs" data-t="addFaq">+ Ajouter une question</button></section>
+<p class="hint" data-t="faqHint">Les mêmes 5 questions pour chaque joueur. Réponses du joueur, en anglais. Une question sans réponse n'apparaîtra pas.</p>
+<div style="margin-top:12px"><label for="ans-goals"><b>What are your hockey and academic goals?</b><br><span class="hint" data-t="q_goals">Quels sont tes objectifs au hockey et aux études?</span></label><textarea id="ans-goals" data-k="answers.goals" style="min-height:90px"></textarea></div>
+<div style="margin-top:12px"><label for="ans-style"><b>How would you describe your playing style and your biggest strength?</b><br><span class="hint" data-t="q_style">Comment décrirais-tu ton style de jeu et ta plus grande force?</span></label><textarea id="ans-style" data-k="answers.style" style="min-height:90px"></textarea></div>
+<div style="margin-top:12px"><label for="ans-model"><b>Which player do you model your game after, and why?</b><br><span class="hint" data-t="q_model">De quel joueur t'inspires-tu, et pourquoi?</span></label><textarea id="ans-model" data-k="answers.model" style="min-height:90px"></textarea></div>
+<div style="margin-top:12px"><label for="ans-team"><b>What do you bring to a team, on and off the ice?</b><br><span class="hint" data-t="q_team">Qu'apportes-tu à une équipe, sur la glace et en dehors?</span></label><textarea id="ans-team" data-k="answers.team" style="min-height:90px"></textarea></div>
+<div style="margin-top:12px"><label for="ans-fit"><b>What are you looking for in a school and a hockey program?</b><br><span class="hint" data-t="q_fit">Que recherches-tu dans une école et un programme de hockey?</span></label><textarea id="ans-fit" data-k="answers.fit" style="min-height:90px"></textarea></div>
+</section>
 
 <section class="card"><h2 data-t="sCoaches">Entraîneurs et références</h2>
 <p class="hint" data-t="coachHint">Indiquez le courriel ou le téléphone d'un entraîneur seulement avec sa permission.</p>
@@ -215,7 +220,7 @@ const T = {
     sSched: "Schedule", fullUrl: "Link to the team's full schedule (optional)", schedHint: "Upload the completed Excel template", tmpl: "⬇ Download the Excel template", or: "or",
     paste: "Paste games, one per line: date | time | home or away | opponent | rink | address",
     sBio: "Biography", bioHint: "3 to 5 paragraphs: playing style, strengths, leadership, training, goals. Leave a blank line between paragraphs.",
-    sFaq: "Questions & answers", faqHint: "The player's answers, in English. Edit or add questions as needed.", addFaq: "+ Add a question",
+    sFaq: "Questions & answers", faqHint: "The same 5 questions for every player. The player's answers, in English. Unanswered questions won't appear.", q_goals: "", q_style: "", q_model: "", q_team: "", q_fit: "",
     sCoaches: "Coaches & references", coachHint: "Only include a coach's email or phone with their permission.", addCoach: "+ Add a coach",
     sAcad: "Academics & awards", school: "School", gradeType: "Grade type", average: "Average", grade: "Grade",
     acAwards: "Academic awards (one per line, in English)", athletics: "Athletic awards (one per line, in English)", transcript: "Transcript link (optional)",
@@ -254,7 +259,7 @@ function setLang(l) {
   $$("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
   $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   document.title = (l === "en" ? "Player profile form" : "Formulaire de profil") + " · Au sud du 45e";
-  ["highlights", "stats", "faqs", "coaches"].forEach(rerender);
+  ["highlights", "stats", "coaches"].forEach(rerender);
   renderGallery();
 }
 $$(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
@@ -262,15 +267,13 @@ const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const msg = (box, text, kind = "err") => { $(box).innerHTML = text ? `<div class="msg ${kind}" role="${kind === "err" ? "alert" : "status"}">${esc(text)}</div>` : ""; };
 
 // ---------- repeating rows ----------
-const DEFAULT_FAQ = ["What are your hockey goals?", "What player do you model your game after?", "What do you bring to a team?"];
-const R = { highlights: [{}], stats: [{}], faqs: DEFAULT_FAQ.map(q => ({ q })), coaches: [{}] };
+const R = { highlights: [{}], stats: [{}], coaches: [{}] };
 const fld = (list, i, key, label, attrs = "") => `<div><label for="${list}-${i}-${key}">${esc(label)}</label><input id="${list}-${i}-${key}" data-r="${list}" data-i="${i}" data-f="${key}" value="${esc(R[list][i][key])}" ${attrs}></div>`;
 const area = (list, i, key, label) => `<div style="grid-column:1/-1"><label for="${list}-${i}-${key}">${esc(label)}</label><textarea id="${list}-${i}-${key}" data-r="${list}" data-i="${i}" data-f="${key}" style="min-height:80px">${esc(R[list][i][key])}</textarea></div>`;
 const goalie = () => $("#position").value === "Goalie";
 function rowHtml(list, r, i) {
   let g = "";
   if (list === "highlights") g = fld(list, i, "title", t("vTitle")) + fld(list, i, "youtube", t("vLink"), 'type="url" placeholder="https://youtu.be/…"') + fld(list, i, "length", t("length"), 'placeholder="5:19"');
-  if (list === "faqs") g = fld(list, i, "q", t("q")) + area(list, i, "a", t("a"));
   if (list === "coaches") g = fld(list, i, "name", t("cName")) + fld(list, i, "role", t("cRole")) + fld(list, i, "years", t("cYears"), 'placeholder="2025-2026"') + fld(list, i, "email", t("cEmail"), 'type="email"') + fld(list, i, "phone", t("cPhone"), 'type="tel"') + area(list, i, "bio", t("cBio"));
   if (list === "stats") {
     const sel = `<div><label for="stats-${i}-type">${t("sType")}</label><select id="stats-${i}-type" data-r="stats" data-i="${i}" data-f="type">${[["season", "tSeason"], ["playoffs", "tPlayoffs"], ["provincials", "tProv"], ["other", "tOther"]].map(([v, k]) => `<option value="${v}"${(r.type || "season") === v ? " selected" : ""}>${t(k)}</option>`).join("")}</select></div>`;
@@ -354,7 +357,7 @@ $("#f").onsubmit = async e => {
   const need = ["#firstName", "#lastName", "#position", "#pName", "#pEmail"].some(s => !$(s).value.trim()) || !$("#consent").checked;
   if (need) { msg("#formMsg", t("eReq")); return; }
   const data = {}; $$("[data-k]").forEach(el => setPath(data, el.dataset.k, el.value.trim()));
-  data.highlights = R.highlights; data.stats = R.stats; data.faqs = R.faqs; data.coaches = R.coaches; data.consent = true;
+  data.highlights = R.highlights; data.stats = R.stats; data.coaches = R.coaches; data.consent = true;
   data.contact = { socials: [["Instagram", data.social?.instagram], ["X", data.social?.x]].filter(s => s[1]).map(([label, url]) => ({ label, url })) };
   const parent = data.parent || {}; delete data.parent; delete data.social;
   const photos = [];
@@ -381,7 +384,7 @@ $("#f").onsubmit = async e => {
 
 // ---------- start ----------
 loadDraft();
-["highlights", "stats", "faqs", "coaches"].forEach(rerender);
+["highlights", "stats", "coaches"].forEach(rerender);
 setLang(lang);
 const saved = store.get("s45code"); if (saved) $("#code").value = saved;
 }

@@ -209,6 +209,7 @@ const video = (v, big) => {
   return `<div class="vid" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><button data-yt="${id}" aria-label="Play ${esc(v.title)}"><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>${big ? `<span>${esc(v.title)}</span><span>${esc(v.length)}</span>` : ""}</button></div>`;
 };
 const shareIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`;
+const STD_Q = [["goals", "What are your hockey and academic goals?"], ["style", "How would you describe your playing style and your biggest strength?"], ["model", "Which player do you model your game after, and why?"], ["team", "What do you bring to a team, on and off the ice?"], ["fit", "What are you looking for in a school and a hockey program?"]];
 const isHome = g => g.home === true || g.home === "home";
 const parseDate = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, m - 1, d); };
 const today = () => { const t = new Date(); t.setHours(0,0,0,0); return t; };
@@ -282,8 +283,11 @@ function render(D) {
   }
 
 
-  if (has(D.faqs))
-    sec.push(["faqs", "FAQs", head("FAQs", `${D.faqs.length} answers`) + D.faqs.map((f, i) => `<details class="q"${i ? "" : " open"}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")]);
+  // the same 5 questions on every profile; only answered ones are shown (older free-form FAQs still work)
+  const ANS = D.answers || {};
+  const faqs = STD_Q.some(([k]) => String(ANS[k] || "").trim()) ? STD_Q.map(([k, q]) => ({ q, a: String(ANS[k] || "").trim() })).filter(f => f.a) : (D.faqs || []).filter(f => f && f.q && f.a);
+  if (faqs.length)
+    sec.push(["faqs", "FAQs", head("FAQs", `${faqs.length} ${faqs.length === 1 ? "answer" : "answers"}`) + faqs.map((f, i) => `<details class="q"${i ? "" : " open"}><summary>${esc(f.q)}</summary>${String(f.a).split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join("")}</details>`).join("")]);
 
   if (has(D.coaches))
     sec.push(["coaches", "Coaches", head("Coaches & references", `${D.coaches.length} listed`) + `<div class="coaches">${D.coaches.map(c => `<div class="card co"><h3>${esc(c.name)}</h3><div class="r">${esc(c.role)}</div><div class="y">${esc(c.years)}</div>${c.bio ? `<p>${esc(c.bio)}</p>` : ""}${c.email || c.phone ? `<div class="ct">${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}${c.phone ? `<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : ""}</div>` : ""}</div>`).join("")}</div>`]);

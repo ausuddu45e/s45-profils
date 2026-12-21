@@ -46,7 +46,7 @@ function buildPlayer(d, slug) {
     bio: str(d.bio, 6000),
     academics: { school: line(A.school, 120), gradeType: pick(A.gradeType, ["GPA", "Average"], "GPA"), gpa: line(A.gpa, 20), gradYear: line(A.gradYear, 4), notes: str(A.notes, 2000), transcriptUrl: url(A.transcriptUrl) },
     athletics: str(d.athletics, 2000),
-    faqs: list(d.faqs, 10).map(f => ({ q: line(f.q, 200), a: str(f.a, 1500) })).filter(f => f.q && f.a),
+    answers: Object.fromEntries(["goals", "style", "model", "team", "fit"].map(k => [k, str(d.answers?.[k], 1500).trim()])),
     coaches: list(d.coaches, 12).map(c => ({ name: line(c.name, 80), role: line(c.role, 120), years: line(c.years, 30), bio: str(c.bio, 1200), email: line(c.email, 120), phone: line(c.phone, 30) })).filter(c => c.name),
     contact: { headline: "Get in touch", message: `Coaches and scouts: send a message about ${line(P.firstName, 60)} using the form and get a reply within 24 hours.`, formKey: "", socials: list(C.socials, 6).map(s => ({ label: line(s.label, 30), url: url(s.url) })).filter(s => s.url) },
   };
