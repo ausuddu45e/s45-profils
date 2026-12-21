@@ -121,7 +121,7 @@
       },
       {
         "date": "2027-01-09",
-        "time": "7:15",
+        "time": "7:15 PM",
         "opponent": "Collège Français",
         "home": "away",
         "venue": "Université Laval PEPS A",
@@ -153,6 +153,9 @@
     },
     {
       "src": "images/CH1_0297.jpg"
+    },
+    {
+      "src": "images/CH1_0238.jpg"
     }
   ],
   "academics": {
@@ -162,14 +165,10 @@
     "gradYear": "2029",
     "notes": "2026-27 Fall Term Honor's List\n2025-26 Fall and Winter Term Head's List\n2025-26 Year Long Grade 9 Certificate of Academic Achievement with Great Distinction "
   },
-  "awards": [
-    "Junior S Letter Winner for Outstanding Player (2025-26)",
-    "RSEQ U15 D2 Provincials Finalists (2025-26)",
-    "RSEQ U15 D2 Metro Division Champions (2025-26)",
-    "RSEQ U15 D2 LHPS Division All-Star Game (2024-25)"
-  ],
+  "athletics": "Junior S Letter Winner for Outstanding Player (2025-26)\nRSEQ U15 D2 Provincials Finalists (2025-26)\nRSEQ U15 D2 Metro Division Champions (2025-26)\nRSEQ U15 D2 LHPS Division All-Star Game (2024-25)",
   "contact": {
     "headline": "Get in touch",
-    "message": "Coaches and scouts: want to now more about Antoine Lévesque? Send a message directly using the form and get a reply within 24 hours."
+    "message": "Coaches and scouts: want to now more about Antoine Lévesque? Send a message directly using the form and get a reply within 24 hours.",
+    "formKey": "5080397d-1901-474e-a48e-089bff0b17e6"
   }
 }
