@@ -143,7 +143,7 @@ tbody tr:first-child td{color:var(--accent);font-weight:600}
 .lb .pv{left:10px}.lb .nx{right:10px}
 .lb .btn{background:rgba(0,0,0,.6)}
 /* ---------- bio / academics ---------- */
-.bio{max-width:72ch;font-size:17px;color:#DDE3EA}
+.bio{font-size:17px;color:#DDE3EA;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .bio.clamp{max-height:15em;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
 .ac{padding:22px}
@@ -161,7 +161,7 @@ details.q{border-bottom:1px solid var(--line)}
 details.q summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:12px}
 details.q summary::after{content:"+";color:var(--accent);font-size:24px;line-height:1}
 details.q[open] summary::after{content:"–"}
-details.q p{margin:0 0 18px;color:#C9D2DC;max-width:72ch}
+details.q p{margin:0 0 18px;color:#C9D2DC;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 /* ---------- coaches ---------- */
 .coaches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
 .co{padding:20px}
@@ -224,7 +224,7 @@ function render(D) {
   document.title = `${full} · #${P.number} ${P.position} · Recruiting Profile`;
 
   const sec = [];      // [id, nav label, html]
-  const head = (t, s) => `<div class="hd"><h2>${esc(t)}</h2>${s ? `<small>${esc(s)}</small>` : ""}</div>`;
+  const head = t => `<div class="hd"><h2>${esc(t)}</h2></div>`;   // section title + line (no side note)
 
   if (D.interview && ytId(D.interview.youtube))
     sec.push(["interview", "Interview", head(D.interview.title || "Interview", D.interview.length) + video({ ...D.interview, title: D.interview.title }, true)]);
@@ -255,7 +255,7 @@ function render(D) {
     if (up.length) {
       const n = up[0], vs = isHome(n) ? "vs" : "@";
       h += `<div class="card next"><span class="k">Next game · ${esc(fmt(n.d, { weekday: "short", month: "short", day: "numeric" }))} · ${esc(n.time)}</span><h3>${esc(P.team)} ${vs} ${esc(n.opponent)}</h3><span>${esc(n.venue)}</span><span class="note">${esc(n.address)}</span></div>`;
-      if (up.length > 1) h += `<div class="games" id="gamesList">${up.slice(1).map((g, i) => `<div class="card g${i >= 4 ? " more" : ""}"><div class="d">${esc(fmt(g.d, { month: "short", day: "numeric" }))}<small>${esc(g.time)}</small></div><div><b>${isHome(g) ? "vs" : "@"} ${esc(g.opponent)}</b><p>${esc(g.venue)}</p></div></div>`).join("")}</div>`;
+      if (up.length > 1) h += `<div class="games" id="gamesList">${up.slice(1).map((g, i) => `<div class="card g${i >= 4 ? " more" : ""}"><div class="d">${esc(fmt(g.d, { month: "short", day: "numeric" }))}<small>${esc(g.time)}</small></div><div><b>${isHome(g) ? "vs" : "@"} ${esc(g.opponent)}</b><p>${esc([g.venue, g.address].filter(Boolean).join(" · "))}</p></div></div>`).join("")}</div>`;
       if (up.length > 5) h += `<button class="btn showall" id="showAll" type="button" aria-expanded="false">Show all upcoming games</button>`;
     } else h += `<p class="note">No upcoming games posted yet.</p>`;
     if (D.schedule.fullScheduleUrl) h += `<p><a href="${esc(D.schedule.fullScheduleUrl)}" target="_blank" rel="noopener">Full team schedule →</a></p>`;
