@@ -200,6 +200,11 @@ a{color:inherit}
 header{padding:64px 0 36px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 20% 0%,#1B3450,transparent 60%)}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--accent);text-decoration:none;font-weight:600;font-size:15px}
 .brand img{width:44px;height:44px;object-fit:contain}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{min-height:38px;padding:0 14px;border:0;background:none;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 h1{font:400 clamp(52px,9vw,104px)/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;margin:18px 0 10px}
 header p{max-width:62ch;color:#C9D2DC;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:16px;padding:40px 0}
@@ -224,14 +229,37 @@ if (site.showRoster === false) {
   fs.writeFileSync(path.join(OUT, "index.html"), shell(siteName, `<p class="wrap" style="padding:40px 20px">Redirecting to <a href="${esc(homeUrl)}">${esc(homeUrl)}</a>…</p>`, `\n<meta http-equiv="refresh" content="0; url=${esc(homeUrl)}">\n<meta name="robots" content="noindex">`));
 } else {
   const sorted = players.slice().sort((a, b) => String(a.P.gradYear || "").localeCompare(String(b.P.gradYear || "")) || a.name.localeCompare(b.name));
-  const cards = sorted.map(({ slug, name, P }) => `
+  // FR / EN: the page is built with both texts; a small script switches them (choice remembered, shared with the parent form)
+  const POS_FR = { Goalie: "Gardien", Defence: "Défenseur", Forward: "Attaquant" };
+  const bi = (fr, en, tag = "span", cls = "") => `<${tag}${cls ? ` class="${cls}"` : ""} data-fr="${esc(fr)}" data-en="${esc(en)}">${esc(fr)}</${tag}>`;
+  const cards = sorted.map(({ slug, name, P }) => {
+    const num = P.number ? `#${P.number}` : "";
+    const en = [num, P.position, P.gradYear ? `Class of ${P.gradYear}` : ""].filter(Boolean).join(" · ");
+    const fr = [num, POS_FR[P.position] || P.position, P.gradYear ? `Promotion ${P.gradYear}` : ""].filter(Boolean).join(" · ");
+    return `
   <a class="card" href="${slug}/"><div class="ph">${P.headshot ? `<img src="${esc(P.headshot)}" alt="" loading="lazy">` : ""}</div>
-  <div class="tx"><h2>${esc(name)}</h2><div class="p">${esc([P.number ? `#${P.number}` : "", P.position, P.gradYear ? `Class of ${P.gradYear}` : ""].filter(Boolean).join(" · "))}</div><div class="t">${esc([P.team, P.league].filter(Boolean).join(" · "))}</div></div></a>`).join("");
-  const rTitle = site.rosterTitle || "Player profiles";
-  const body = `<header><div class="wrap">${brand}<h1>${esc(rTitle)}</h1>${site.rosterIntro ? `<p>${esc(site.rosterIntro)}</p>` : ""}</div></header>
-<main class="wrap">${cards ? `<div class="grid">${cards}</div>` : `<p class="empty">No player profiles published yet.</p>`}</main>
-<footer><div class="wrap">© ${new Date().getFullYear()} ${esc(siteName)} · <a href="${esc(homeUrl)}">${esc(homeUrl.replace(/^https?:\/\//, ""))}</a></div></footer>`;
-  const head = `\n<meta name="description" content="${esc(site.rosterIntro || rTitle)}">\n<meta property="og:title" content="${esc(`${rTitle} · ${siteName}`)}">\n<meta property="og:site_name" content="${esc(siteName)}">${base ? `\n<link rel="canonical" href="${esc(base + "/")}">` : ""}`;
+  <div class="tx"><h2>${esc(name)}</h2>${bi(fr, en, "div", "p")}<div class="t">${esc([P.team, P.league].filter(Boolean).join(" · "))}</div></div></a>`;
+  }).join("");
+  const tFr = site.rosterTitle || "Profils de joueurs", tEn = site.rosterTitleEn || site.rosterTitle || "Player profiles";
+  const iFr = site.rosterIntro || "", iEn = site.rosterIntroEn || site.rosterIntro || "";
+  const rTitle = tEn;
+  const toggle = `<div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>`;
+  const body = `<header><div class="wrap"><div class="top">${brand}${toggle}</div>${bi(tFr, tEn, "h1")}${iFr || iEn ? bi(iFr, iEn, "p") : ""}</div></header>
+<main class="wrap">${cards ? `<div class="grid">${cards}</div>` : `<p class="empty">${bi("Aucun profil publié pour l'instant.", "No player profiles published yet.")}</p>`}</main>
+<footer><div class="wrap">© ${new Date().getFullYear()} ${esc(siteName)} · <a href="${esc(homeUrl)}">${esc(homeUrl.replace(/^https?:\/\//, ""))}</a></div></footer>
+<script>{
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const T = { fr: ${JSON.stringify(`${tFr} · ${siteName}`).replace(/</g, "\\u003c")}, en: ${JSON.stringify(`${tEn} · ${siteName}`).replace(/</g, "\\u003c")} };
+  const apply = l => {
+    document.documentElement.lang = l; document.title = T[l]; set("s45lang", l);
+    document.querySelectorAll("[data-fr]").forEach(el => { el.textContent = el.getAttribute("data-" + l); });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  };
+  document.querySelectorAll(".lang button").forEach(b => b.onclick = () => apply(b.dataset.lang));
+  apply(get("s45lang") || (/^fr/i.test(navigator.language) ? "fr" : "en"));
+}</script>`;
+  const head = `\n<meta name="description" content="${esc(iEn || iFr || rTitle)}">\n<meta property="og:title" content="${esc(`${rTitle} · ${siteName}`)}">\n<meta property="og:site_name" content="${esc(siteName)}">${base ? `\n<link rel="canonical" href="${esc(base + "/")}">` : ""}`;
   fs.writeFileSync(path.join(OUT, "index.html"), shell(`${rTitle} · ${siteName}`, body, head));
 }
 
