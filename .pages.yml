@@ -298,8 +298,10 @@ content:
           regex: "^(#[0-9A-Fa-f]{6})?$"
           message: "Use the format #RRGGBB, e.g. #C8102E"
       - { name: showRoster, label: "Show the list of all players at profils.s-45.ca", type: boolean }
-      - { name: rosterTitle, label: "Player list title", type: string }
-      - { name: rosterIntro, label: "Player list intro", type: text }
+      - { name: rosterTitle, label: "Player list title — French", type: string }
+      - { name: rosterTitleEn, label: "Player list title — English", type: string }
+      - { name: rosterIntro, label: "Player list intro — French", type: text }
+      - { name: rosterIntroEn, label: "Player list intro — English", type: text }
       - name: formKey
         label: "S-45 contact form key (Web3Forms)"
         description: "Used by every profile that has no key of its own. Create a free key at web3forms.com with the email that should receive messages, then paste it here."
