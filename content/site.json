@@ -6,6 +6,8 @@
   "accentColor": "#C9993A",
   "showRoster": true,
   "rosterTitle": "Profils de joueurs",
+  "rosterTitleEn": "Player Profiles",
   "rosterIntro": "Profils de joueurs dédiés au recrutement présentés par Au sud du 45e. Sélectionnez un joueur pour accéder à des vidéos, statistiques, horaires et information de contact.",
+  "rosterIntroEn": "Recruiting profiles of hockey players presented by Au sud du 45e. Select a player to see videos, stats, schedules and contact information.",
   "formKey": "5080397d-1901-474e-a48e-089bff0b17e6"
 }
